@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="alku_ja_loppu">
+
+<section id="leipatekstin_ulkopuoliset">
+<h2>Leipätekstin ulkopuoliset osat</h2>
+
+<p>
+Alku- ja loppuaineksella tarkoitetaan dokumentin alussa ja lopussa olevia, varsinaisen leipätekstin ulkopuolisia osia. Tässä luvussa esitellään lyhyesti dokumentin otsikko, tiivistelmä, sisällysluettelo, liitteet ja hakemisto. Loppuainekseen kuuluvaa lähdeluetteloa on käsitelty <a href="08lahdeluettelo.html">aikaisemmassa luvussa</a>.
+</section>
+
+<section id="otsikko">
+<h2>Otsikko</h2>
+
+<p>
+Otsikolla tarkoitetaan tässä koko dokumentin otsikkoa. Erillisten lukujen otsikoita on käsitelty <a href="03teksti2.html#teksti_otsikot">tekstin kirjoittamisesta kertovassa luvussa</a>. Dokumentin otsikko dokumentin nimestä, kirjoittajan nimestä ja päiväyksestä. Nämä annetaan Latexille kommennoilla <code>\title</code>, <code>\author</code> ja <code>\date</code>. Lisäksi voidaan käyttää <code>\thanks</code>-komentoa esimerkiksi tekijöiden lisätietojen antamiseen. Nämä lisätiedot tulostuvat sivun alaviitteeksi.
+
+<p>
+Kun tiedot on annettu esittelyosassa, otsikko asetetaan paikoilleen komennolla <code>\maketitle</code>. Otsikon ulkoasuu määräytyy dokumenttityypin mukaan. Vieritä seuraava esimerkki alas asti nähdäksesi alaviitteet.
+
+<div class="esimerkki esimerkki-kokosivu" id="alkujaloppu_otsikko_esim">
+</div>
+
+<p>
+Jos <code>\date</code>-komennon jättää pois, Latex käyttää automaattisesti sitä päiväystä, jolloin dokumentti on viimeksi käännetty. Jos ei halua, että päiväystä tulostuu ollenkaan, täytyy antaa komento tyhjänä: <code>\date{}</code>.
+
+</section>
+
+<section id="tiivistelmä">
+<h2>Tiivistelmä</h2>
+
+<p>
+Tiivistelmä luodaan <code>abstract</code>-ympäristöllä. Tiivistelmän voi liittää vain tiettyihin dokumenttityyppeihin kuten artikkeliin tai reporttiin. Seuraavassa esimerkissä on lisätty tiivistelmä edellisen esimerkin dokumenttiin.
+
+<div class="esimerkki esimerkki-kokosivu" id="alkujaloppu_tiivistelma_esim">
+</div>
+
+</section>
+
+<section id="sisallysluettelo">
+<h2>Sisällysluettelo</h2>
+
+<p>
+Sisällysluettelosta oli lyhyt maininta <a href="03teksti2.html#teksti_otsikot">tekstin kirjoittamisesta kertovassa luvussa</a>. Sisällysluettelo luodaan komennolla <code>\tableofcontents</code>. Latex kokoaa luettelon automaattisesti lukujen numeroiduista otsikoista.
+
+<div class="esimerkki" id="teksti_sisallysluettelo_esim">
+</div>
+
+<p>
+Sisällysluetteloon tulevat mukaan vain tiettyjen otsikkotasojen luvut. Mukaan tulevien lukujen tasoa voi säätää <code>tocdepth</code>-laskurin avulla. Seuraavassa esimerkissä on sama dokumentti kuin edellä, mutta tällä kertaa alalukujen otsikot eivät tule mukaan sisällysluetteloon.
+
+<div class="esimerkki" id="alkujaloppu_sisallystaso_esim">
+</div>
+
+<p>
+Numeroimattomat otsikot eivät normaalisti näy sisällysluettelossa. Ne saa mukaan komennolla <code>\addcontentsline</code>. Komennossa määritellään, mihin luetteloon otsikko lisätään sekä minkä tasoinen ja niminen otsikko on. Komento lisätään juuri ennen otsikkoa kuten seuraavassa esimerkissä. Samalla komennolla voi lisätä sisällysluetteloon mitä tahansa otsikoita.
+
+<div class="esimerkki" id="alkujaloppu_lisarivi_sisaltoon_esim">
+</div>
+
+</section>
+
+<section id="liitteet">
+<h2>Liitteet</h2>
+
+<p>
+Dokumentin lopussa on toisinaan liitteitä. Liiteosio aloitetaan antamalla Latexille komento <code>\appendix</code>. Tämä komento saa aikaan, että seuraavien lukujen numerointi tapahtuu numeroiden sijaan kirjaimilla.
+
+<div class="esimerkki" id="alkujaloppu_liitteet_esim">
+</div>
+
+<p>
+Jos haluaa vaikuttaa siihen, miten liitteet näkyvät dokumentissa ja sisällysluettelossa, kannattaa tutustua pakkaukseen <em class="pakkaus">appendix</em> ja käyttää tuon pakkauksen <code>appendices</code>-ympäristöä, kuten seuraavassa esimerkissä.
+
+<div class="esimerkki" id="alkujaloppu_liitteet_muotoiltu_esim">
+</div>
+
+</section>
+
+<section id="hakemisto">
+<h2>Hakemisto</h2>
+
+<p>
+Hakemiston laatimiseen käytetään Latexissa tavallisesti joko MakeIndex- tai Xindy-nimistä ohjelmaa. Näistä Xindy aakkostaa oikein skandinaaviset ja muut englannista poikkevat aakkoset. Toisaalta MakeIndex tulee yleensä Latex-asennuksen mukana, kun taas Xindyn joutuu asentamaan erikseen eikä sitä ilmeisesti ole tällä hetkellä saatavilla Windows-käyttöjärjestelmään.
+
+<p>
+Hakemiston luomisessa on seuraavat vaiheet:
+<ol>
+<li>kutsutaan esittelyosassa <em class="pakkaus">makeidx</em>-pakkausta ja laaditaan hakemistotiedosto <code>\makeindex</code>-komennolla
+<li>määritellään hakusanat tekstin seassa <code>\index</code>-komennolla
+<li>ajetaan dokumentti Xindy- tai MakeIndex-ohjelman läpi
+<li>lisätään hakemisto dokumenttiin <code>\printindex</code>-komennolla.
+</ol>
+
+<p>
+Seuraavassa esimerkissä on esitelty hakemiston muodostamista. Monet editorit, esimerkiksi Overleaf, ajavat MakeIndex-ohjelman automaattisesti. Tilan säästämiseksi ladotusta dokumentista on esitetty vain hakemisto.
+
+<div class="esimerkki" id="alkujaloppu_hakemisto_esim">
+</div>
+
+<p>
+Komento <code>\index</code> kertoo Latexille, että kyseinen sana on lisättävä hakusanana hakemistoon. Hakusanan sivunumero määräytyy automaattisesti. Sama sana voidaan merkitä useammassa paikassa, jolloin kaikki kyseisen sanan sisältävät sivut tulevat luetelluksi hakemistossa. Komennolle voidaan myös antaa lisämääreitä, jotka vaikuttavat siihen, miten hakusana näkyy hakemistossa. Tärkeimpiä lisämääreitä ovat seuraavat (ks. myös esimerkki alempana):
+<ul>
+<li><code>hakusana!tarkenne</code> &ndash; lisää tarkennetun hakusanan pääsanan oheen
+<li><code>hakusana@ulkoasu</code> &ndash; määrittelee hakusanan ulkoasun hakemistossa; voidaan käyttää esimerkiksi aakkostettaessa erikoisia symboleja sisältäviä hakusanoja
+<li><code>hakusana|muotoilu</code> &ndash; muotoilee hakusanan hakemistossa esimerkiksi korostamista varten.
+</ul>
+
+<p>
+Lisämääreitä on valaistu seuraavassa esimerkissä. Tilan säästämiseksi ladotusta dokumentista on esitetty vain hakemisto.
+
+<div class="esimerkki" id="alkujaloppu_hakusanan_lisamaareet_esim">
+</div>
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

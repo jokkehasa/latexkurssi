@@ -1,0 +1,39 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[finnish]{babel}
+\usepackage{lmodern}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\pagestyle{empty}
+
+\begin{document}
+
+Tutkitaan, onko vektorijono $\mathcal{B}=((2,1,-1),(0,1,-3),(-2,1,-5))$ avaruuden $\mathbb{R}^3$ kanta. Kyseessä on kanta, mikäli jokainen vektori $\bar{w}\in\mathbb{R}^3$ voidaan ilmaista yksikäsitteisesti annettujen vektorien lineaarikombinaationa. Tutkittava yhtälöryhmä voidaan ilmaista matriisimuodossa yhtälönä $A\bar{x}=\bar{w}$, missä
+\[
+A=
+\begin{bmatrix}
+2 & 0 & -2 \\
+1 & 1 & 1 \\
+-1 & -3 & -5
+\end{bmatrix}.
+\]
+
+Yhtälöryhmällä on yksikäsitteinen ratkaisu, jos ja vain jos sen kerroinmatriisi $A$ on kääntyvä.
+Toisaalta matriisi $A$ on kääntyvä, jos ja vain jos sen determinantti on nollasta poikkeava.
+Lasketaan determinantti:
+\begin{align*}
+\det(A)=
+\begin{vmatrix}
+2 & 0 & -2 \\
+1 & 1 & 1 \\
+-1 & -3 & -5
+\end{vmatrix}
+& = 2(1\cdot(-5)-1\cdot(-3))-0-2(1\cdot(-3)-1\cdot(-1)) \\
+& = 2\cdot(-2)-2\cdot(-2)=0.
+\end{align*}
+Koska determinantti on 0, matriisi $A$ ei ole kääntyvä. Tästä syystä yhtälöryhmän ratkaisua ei ole olemassa tai se ei ole yksikäsitteinen. Vektorijono $\mathcal{B}$ ei siis muodosta kantaa.
+
+\end{document}

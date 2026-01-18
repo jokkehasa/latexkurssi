@@ -1,0 +1,30 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[finnish]{babel}
+\usepackage{lmodern}
+
+\usepackage{amsthm}
+
+\newtheorem{lause}{Lause}
+
+\pagestyle{empty}
+
+\begin{document}
+% tehtävänanto alkaa
+Korvaa käsin tehdyt lause- ja todistusotsikot amsthm-pakkauksen tarjoamilla ympäristöillä. Lauseympäristö on määritelty esittelyosassa, ja sen nimi on yksinkertaisesti 'lause'. Todistusympäristön nimi on 'proof'.
+% tehtävänanto päättyy
+
+\textbf{Lause.} Oletetaan, että $x$ ja $y$ ovat positiivisia reaalilukuja. Tällöin
+\[
+\log_2(xy) = \log_2(x)+\log_2(y).
+\]
+
+\textbf{Todistus.} Merkitään $a=\log_2(x)$ ja $b=\log_2(y)$. Logaritmin määritelmän mukaan tällöin $x=2^a$ ja $y=2^b$. 
+Potenssien laskusäännöillä saadaan
+\[
+xy = 2^a \cdot 2^b = 2^{a+b}.
+\]
+Tämä puolestaan tarkoittaa logaritmin määritelmän nojalla, että $\log_2(xy)=a+b$. Sijoittamalla tähän $a=\log_2(x)$ ja $b=\log_2(y)$ päästään haluttuun johtopäätökseen.
+
+\end{document}

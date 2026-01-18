@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script -->
+<script src="jquery-3.0.0.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="ulkoasun_muokkaaminen">
+
+<section id="ala_muokkaa">
+<h2>Perusohje: älä muokkaa!</h2>
+
+<p>
+Kun aloittelevalle Latex-käyttäjä huomaa, että tekstin ulkoasu ei ole aivan halutunlainen, hänelle tulee helposti mieleen ruveta korjaamaan ulkoasua omilla komennoilla. Tämä voi kuitenkin olla epäkäytännöllistä ja jopa johtaa huonompaan lopputulokseen. Latex-järjestelmää ylläpitää suuri joukko ihmisiä ympäri maailman, ja heidän joukossaan on lukuisia typografian asiantuntijoita. Kannattaa luottaa Latexin perustoimintoihin, koska tällöin tulee todennäköisesti luottaneeksi johonkuhun itseä kokeneempaan.
+
+<p>
+Kun haluat muuttaa dokumentin ulkoasua, ennen omien säätöjen tekemistä kannattaa tarkistaa seuraavat asiat:
+<ul>
+<li>Käytätkö oikeaa <a href="03teksti2.html#teksti_dokumenttityypit">dokumenttityyppiä</a>? Oletko kirjoittamassa kirjaa, artikkeli, raporttia vai jotain muuta? Onko käytössäsi amerikkalainen <em class="pakkaus">ams</em>-alkuinen tyyppi vai eurooppalainen <em class="pakkaus">scr</em>-alkuinen vai jokin Latexin perustyypeistä? Valitse paperi- ja fonttikoko sekä muut tärkeimmät muotoseikat dokumenttityypin lisäasetuksilla.
+<li>Melkein mihin tahansa muotoilua koskevaan seikkaan on olemassa varta vasten kehitetty <a href="05kokonaisuus.html#pakkaukset">pakkaus</a>, joka on ilmaiseksi ladattavissa verkosta. Suosituimmat ja viimeistellyimmät pakkaukset tulevat yleensä ensimmäisinä hakutuloksien listaan, mutta kannattaa myös lukaista, mitä ohjeita keskustelupalstoilla on muille kysyjille annettu.
+<li>Oletko lukenut tähän ohjeeseen sisältyvät <a href="06tyyliohjeita.html">tyyliohjeet</a>? Siellä on joitakin vinkkejä tavallisimpiin aloittelijan kohtaamiin typografisiin ongelmiin.
+</ul>
+
+<p>
+Seuraavassa on ohjeita siihen, miten Latex-dokumentissa on mahdollista itse määrittää tyyliasetuksia. Periaatteessa kaikki Latex-asetukset ovat täysin käyttäjän itse määriteltävissä, mutta edellä mainituista syistä asetuksiin koskemista kannattaa mahdollisimman pitkälle välttää. Tässä ohjeessa on käsitelty vain yleisimpiä tilanteita ja näitäkin vain esimerkin omaisesti. Tarkempia ohjeita löytyy muun muassa asiaankuuluvan pakkauksen dokumentaatiosta.
+</section>
+
+<section id="fontin_valinta">
+<h2>Fontin valinta</h2>
+
+<p>
+Jos haluaa käyttää jotain muuta fonttia kuin Latexin perusfonttia (Computer Modern), voi kutsua sopivaa pakkausta. Soveltuvia fonttipakkauksia on lukuisia, ja niitä voi etsiä verkosta. Monet pakkaukset yhdistelevät erilaisia teksti- ja matematiikkafontteja, ja tähän kannatta kiinnittää huomiota, jos aikoo latoa matemaattista tekstiä. Joitakin esimerkkejä fonttipakkauksista ovat
+<ul>
+<li><em class="pakkaus">lmodern</em> (Latin Modern, käytetty tämän ohjeen esimerkeissä)
+<li><em class="pakkaus">mathptmx</em> (Times Romaniin pohjautuva fontti)
+<li><em class="pakkaus">newtxtext</em> ja <em class="pakkaus">newtxmath</em> (Times Romaniin pohjautuva fontti, teksti- ja matematiikkafontin voi ladata erikseen)
+<li><em class="pakkaus">fourier</em> (Utopia-tekstifontti ja Fourier-GUTenberg-matematiikkafontti)
+<li><em class="pakkaus">libertine</em> (Linux Libertine, voidaan käyttää myös <em class="pakkaus">newtxmath</em>-pakkauksen yhteydessä)
+<li><em class="pakkaus">mathpazo</em> (Palatinoon pohjautuva fontti).
+</ul>
+
+<p>
+Fontin koon voi valita dokumenttityypin lisäasetuksella (kuten dokumenttityypeistä kertovassa <a href="03teksti2.html#teksti_dokumenttityypit">luvussa</a> esiteltiin), mutta tällöin vaihtoehtoina on vain <code>10pt</code>, <code>11pt</code> ja <code>12pt</code>. Paikallisesti pienen osan tekstiä voi latoa eri kokoisella fontilla seuraavien komentojen avulla:
+<ul>
+<li> <code>\tiny</code>
+<li> <code>\scriptsize</code>
+<li> <code>\footnotesize</code>
+<li> <code>\small</code>
+<li> <code>\normalsize</code>
+<li> <code>\large</code>
+<li> <code>\Large</code>
+<li> <code>\LARGE</code>
+<li> <code>\huge</code>
+<li> <code>\Huge</code>
+</ul>
+
+<p>
+Nämä komennot vaihtavat fontin koon paikallisesti. Haluttu alue ympäröidään aaltosulkein, kuten seuraavasta esimerkistä näkyy.
+
+<div class="esimerkki" id="ulkoasu_fontit_esim">
+</div>
+
+<p>
+Jos haluaa valita fontin koon vapaammin, kannattaa tutustua komentoon <code>\fontsize</code>.
+
+<p>
+Tyypillinen tarve fontin väliaikaiseen vaihtamiseen on jonkin tekstityypin kuten otsikon tai url-osoitteen korostaminen esimerkiksi vaihtamalla päätteettömään (sans serif) tai kirjoituskonefonttiin (monospace). Latex valitsee automaattisesti käytössä olevasta fonttipakkauksesta sopivan fontin, tai sellaista voi itse ehdottaa lataamalla siihen tarvittava pakkaus. Halutun tekstinpätkän fontti valitaan seuraavilla komennoilla:
+<ul>
+<li><code>\textsf</code> &ndash; päätteetön fontti
+<li><code>\texttt</code> &ndash; kirjoituskonefontti
+<li><code>\textsc</code> &ndash; kapiteelifontti
+<li><code>\textrm</code> &ndash; päätteellinen perusfontti.
+</ul>
+
+<div class="esimerkki" id="ulkoasu_fonttityypit_esim">
+</div>
+</section>
+
+<section id="numerointi">
+<h2>Numeroinnin muuttaminen</h2>
+
+<p>
+Latex numeroi luvut, yhtälöt, teoreemat, sivut ja muut vastaavat automaattisesti <em>laskurien</em> avulla. Komennolla <code>\setcounter</code> voi laskurin arvon asettaa haluamakseen. Komento <code>\addtocounter</code> puolestaan lisää laskurin arvoa halutulla määrällä (voi olla myös negatiivinen). Ohessa on lueteltu tärkeimpien laskurien nimet:
+<ul>
+<li><code>part</code>, <code>chapter</code>, <code>section</code>, <code>subsection</code> jne. &ndash; osien ja lukujen numerot
+<li><code>page</code> &ndash; sivunumero
+<li><code>figure</code> ja <code>table</code> &ndash; kelluvan kuva- tai taulukkoympäristön numero
+<li><code>footnote</code> &ndash; alaviitteen numero
+<li><code>equation</code> &ndash; yhtälön numero
+<li><code>enumi</code>, <code>enumii</code>, <code>enumiii</code> ja <code>enumiv</code> &ndash; numeroidun luettelon eri tasojen numerot
+</ul>
+
+<div class="esimerkki" id="ulkoasu_laskurit_esim">
+</div>
+
+<div class="tyylihuom">
+Jos haluat jatkaa numeroitua luetteloa siitä, mihin edellinen luettelo loppui, kannattaa käyttää <em class="pakkaus">enumitem</em>-pakkauksen tarjoamaa <code>\resume</code>-komentoa. Tämä ratkaisu on siistimpi kuin laskurin arvon muuttaminen käsin.
+</div>
+
+<p>
+Uusia laskureita syntyy esimerkiksi kun <em class="pakkaus">amsthm</em>-pakkauksen avulla uusia ympäristöjä matemaattisia määritelmiä ja lauseita varten. Näiden ympäristöjen luontia on lyhyesti esitelty matematiikan ladontaa koskevassa <a href="04matematiikka.html#matematiikka_muita_ominaisuuksia">luvussa</a>. Esimerkiksi kun luo ympäristön nimeltä &rdquo;lause&rdquo;, Latex luo tälle ympäristölle samalla uuden, samannimisen laskurin. Näiden laskurien toiminnasta voi lukea lisää <em class="pakkaus">amsthm</em>-pakkauksen ohjeistuksesta. Latexissa voi myös luoda uuden oman laskurin komennolla <code>\newcounter</code>. Tätä kuitenkin tarvitaan varsin harvoin.
+</section>
+
+<section id="mitat">
+<h2>Mitat ja yksiköt</h2>
+
+<p>
+Kun Latexille halutaan ilmoittaa pituuksia &ndash; esimerkiksi kun määritetään kuvan leveys, marginaalien koko tai väliin jätettävän tyhjän tilan pituus &ndash; käytetään Latexin <em>mittayksiköitä</em>. Mittayksikkö kirjoitetaan suoraan luvun perään ilman välilyöntiä; käytöstä on esimerkkejä alempana. Latexin tuntemat mittayksiköt ovat
+<ul>
+<li><code>pt</code> &ndash; &rdquo;piste&rdquo;, 1/72,27 tuumaa
+<li><code>mm</code> &ndash; millimetri
+<li><code>cm</code> &ndash; senttimetri
+<li><code>in</code> &ndash; tuuma, 2,54 senttimetriä
+<li><code>ex</code> &ndash; suunnilleen käytetyn fontin x-kirjaimen korkeus
+<li><code>em</code> &ndash; suunnilleen käytetyn fontin M-kirjaimen leveys.
+</ul>
+
+<p>
+Lisäksi mittayksikön tapaan voi käyttää <em>mittakomentoja</em>, joita ovat muun muassa
+<ul>
+<li><code>\textwidth</code> &ndash; tekstin leveys sivulla
+<li><code>\textheight</code> &ndash; tekstin korkeus sivulla
+<li><code>\paperwidth</code> &ndash; sivun leveys
+<li><code>\paperheight</code> &ndash; sivun korkeus
+<li><code>\parindent</code> &ndash; kappaleen ensimäisen rivin sisennys
+<li><code>\baselineskip</code> &ndash; rivien välinen etäisyys
+<li><code>\parskip</code> &ndash; kappaleiden välinen ylimääräinen tyhjä tila.
+</ul>
+
+<div class="esimerkki" id="ulkoasu_mittakomennot_esim">
+</div>
+</section>
+
+<section id="sivun_mitat">
+<h2>Sivun mitat ja marginaalit</h2>
+
+<p>
+Sivun mittoihin on harvoin tarvetta puuttua, koska A4-paperikoko on niin yleisesti käytössä. Latexin oletusmarginaalit ovat myös varsin hyvät, kunhan dokumenttityyppi on valittu oikein (osa dokumenttityypeistä käyttää oletuksena amerikkalaista letter-paperikokoa, jolloin marginaalit eivät asetu oikein; tätä on käsitelty <a href="06tyyliohjeita.html#tyhja_tila">aiemmassa luvussa</a>).
+
+<p>
+Toisinaan kuitenkin sivun mittoja on syytä säätää käsin, ja tällöin kannattaa käyttää pakkausta nimeltä <em class="pakkaus">geometry</em>. Kyseinen pakkaus on hyvin monipuolinen, ja sen käyttöohje on varsin ymmärrettävästi kirjoitettu. Sivun mitat annetaan tavallisesti pakkauskutsun lisäasetuksina, kuten seuraavassa esimerkissä. Pakkauksen käyttöön ei syvennytä tässä ohjeessa tarkemmin.
+
+<div class="esimerkki esimerkki-kokosivu" id="ulkoasu_sivun_mitat_esim">
+</div>
+
+</section>
+
+<section id="rivivalit_ja_kappalejaot">
+<h2>Rivivälit ja kappalejaot</h2>
+
+<p>
+Rivivälin voi asettaa esittelyosassa <code>\linespread</code>-komennolla. Esimerkiksi suunnilleen kaksinkertaisen rivivälin saa kirjoittamalla <code>\linespread{1.6}</code>. Joustavampi tapa on käyttää <em>setspace</em>-pakkausta, joka sisältää muun muassa <code>\onehalfspacing</code>- ja <code>\doublespacing</code>-komennot. Lisäksi kyseinen pakkaus määrittelee ympäristöjä, joiden avulla riviväliä voi muttaa vain osassa dokumenttia.
+Kappaleiden väliin voi lisätä kertaluontoisesti hieman enemmän väliä komennoilla <code>\smallskip</code>, <code>\medskip</code> ja <code>\bigskip</code>.
+
+<div class="esimerkki" id="ulkoasu_rivivali_esim">
+</div>
+
+<p>
+Latex sisentää oletuksena kappaleiden ensimmäisen rivin, lukuun ottamatta luvun ensimmäistä kappaletta. Komennolla <code>\noindent</code> kappaleen alussa voi sisennyksen estää.
+
+<div class="esimerkki" id="ulkoasu_kappaleen_sisennys_esim">
+</div>
+
+<p>
+Sisennyksen kokoa voi säätää määrittelemällä komennolla <code>\setlength</code> mittakomennon <code>\parindent</code> pituuden. Jos sisennyksen poistaa kokonaan, on hyvä esimerkiksi lisätä kappaleiden väliin hieman pystysuuntaista väliä, jotta kappaleet edelleen erottuvat toisistaan. Tämä tehdään määrittelemällä uudelleen myös mittakomento <code>\parskip</code>. On myös olemassa <em class="pakkaus">parskip</em>-niminen pakkaus, jonka kutsuminen tekee nämä muokkaukset automaattisesti.
+
+<div class="esimerkki" id="ulkoasu_sisennyksen_poistaminen_esim">
+</div>
+
+<div class="tyylihuom">
+Kuten <a href="06tyyliohjeita.html">Tyyliohjeita</a>-luvussa on mainittu, kappaleen sisennyksen poistaminen ja välin lisääminen kappaleiden väliin ei sovellu kaikkiin tekstityyppeihin. Sitä kannattaa käyttää vain lyhyissä teksteissä, joissa tavoitellaan esityksen iskevyyttä. Pidemmissä, juonta kannattelevissa teksteissä, kuten kirjoissa ja opinnäytetöissä, kannattaa kappaleet pitää yhdessä.
+</div>
+
+<p>
+Eräs tekstinosa, jossa välejä saattaa joutua muokkaamaan, ovat luetelmat. Dokumenttityypistä riippuen luetelmakohtien välit voivat olla joko liian suuria tai pieniä. Lisäksi <code>\parskip</code>-mittakomento vaikuttaa hieman harmillisesti myös luetelmakohtien välistykseen. Luetelmien muokkaamiseen paras tapa on käyttää <em class="pakkaus">enumitem</em>-pakkausta. Tuon pakkauksen komentojen avulla voi muuttaa luetelmien välistyksiä haluamallaan tavalla joko yksittäistapauksissa tai koko dokumentin laajuudella.
+
+<div class="esimerkki" id="ulkoasu_luetelman_mitat_esim">
+</div>
+
+</section>
+
+<section id="yla_ja_alatunnisteet">
+<h2>Ylä- ja alatunnisteet</h2>
+
+<p>
+Sivun ylä- ja alatunnisteiden muokkaamiseen Latex tarjoaa komennon <code>\pagestyle</code>. Kyseisen komennon argumentilla on kolme vaihtoehtoa:
+<ul>
+<li><code>plain</code> &ndash; oletusasetus: alatunnisteen keskelle tulostuu sivunumero
+<li><code>empty</code> &ndash; tyhjä ylä- ja alatunniste
+<li><code>headings</code> &ndash; ylätunnisteessa näkyy luvun nimi
+</ul>
+
+<p>
+Yhden sivun ylä- ja alatunnisteet voi valita vastaavalla <code>\thispagestyle</code>-komennolla. Tätä komentoa voi käyttää esimerkiksi jos haluaa poistaa sivunumeron joltain tietyltä sivulta.
+
+<div class="esimerkki esimerkki-kokosivu" id="ulkoasu_yla_ja_alatunnisteet_esim">
+</div>
+
+<p>
+Monipuolisempaa ylä- ja alatunnisteiden muokkaamista varten on olemassa pakkaus nimeltä <em class="pakkaus">fancyhdr</em>. Kun tuo pakkaus on kutsuttu, voi <code>\pagestyle</code>-komennolle antaa argumentiksi <code>fancy</code>. Tämän jälkeen ylä- ja alatunnisteet tyhjennetään <code>\fancyhf{}</code> komennolla, jolloin niihin pääsee syöttämään omia tekstejä. Tässä ohjeessa ei syvennytä tarkemmin <em class="pakkaus">fancyhdr</em>-pakkauksen toimintaan, mutta alla on aiheesta esimerkki.
+
+<div class="esimerkki esimerkki-kokosivu" id="ulkoasu_yla_ja_alatunnisteen_muokkaaminen_esim">
+</div>
+
+</section>
+
+<section id="otsikkotyylit">
+<h2>Otsikkotyylit</h2>
+
+<p>
+Lukujen otsikoiden muokkaaminen onnistuu helpoiten <em class="pakkaus">titlesec</em>-pakkauksen avulla. Tuon pakkauksen komennoilla voidaan muuttaa otsikon ulkoasua ja otsikon ja tekstin välisen tyhjän tilan kokoa. Pakkausta voidaan käyttää mitä erikoisimpien otsikoiden luomiseen, ja sen vuoksi sen käyttöohje on melko monimutkainen. Pienet muutokset onnistuvat kuitenkin suhteellisesti helposti.
+
+<div class="esimerkki" id="ulkoasu_otsikkotyylit_esim">
+</div>
+
+<p>
+Sukulaispakkaus <em class="pakkaus">titletoc</em> soveltuu sisällysluettelon ulkoasun muokkaamiseen. Näiden pakkausten yksityiskohtiin ei syvennytä tässä ohjeessa.
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[finnish]{babel}
+\usepackage{lmodern}
+
+\usepackage{amsmath}
+
+\pagestyle{empty}
+
+\begin{document}
+% tehtävänanto alkaa
+Viimeinen yhtälörivi on liian pitkä. Muuta se kaksiriviseksi käyttämällä align-ympäristöä. Poista myös kaikkien yhtälöiden numerointi.
+% tehtävänanto päättyy
+
+Merkitään $PQ=(c_k)$. Tulopolynomin yleinen kerroin on muotoa
+\begin{equation}
+c_k = \sum_{i+j=k}a_i b_j.
+\end{equation}
+Täten
+\begin{equation}
+(PQ)(r)
+= \sum_{k=0}^\infty\left(\sum_{i+j=k}a_i b_j\right)r^k
+= \sum_{k=0}^\infty\left(\sum_{i+j=k}a_i b_j r^k\right).
+\end{equation}
+Toisaalta
+\begin{equation}
+P(r)Q(r)
+= \left(\sum_{i=0}^\infty a_i r^i\right) \cdot Q(r)
+= \sum_{i=0}^\infty\left(a_i r^i \cdot  Q(r)\right)
+= \sum_{i=0}^\infty\left(a_i r^i \cdot \sum_{j=0}^\infty b_j r^j\right)
+= \sum_{i=0}^\infty\left(\sum_{j=0}^\infty a_i r^i \cdot b_j r^j\right)
+= \sum_{i=0}^\infty\sum_{j=0}^\infty a_i b_j r^{i+j}.
+\end{equation}
+
+\end{document}

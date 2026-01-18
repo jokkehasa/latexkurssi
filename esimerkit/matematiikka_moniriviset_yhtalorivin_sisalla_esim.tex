@@ -1,0 +1,31 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\usepackage{amsmath}
+
+\begin{document}
+Määritellään funktio $f$ paloittain:
+\[
+f(x)=
+\begin{cases}
+x, & \text{kun $x\ge 0$} \\
+-x, & \text{kun $x<0$}.
+\end{cases}
+\]
+
+Joukko-opillisissa päättelyissä tarvitaan usein de Morganin sääntöjä:
+\begin{equation}
+\begin{aligned}
+X\setminus(A\cup B) & = (X\setminus A)\cap(X\setminus B) \\
+X\setminus(A\cap B) & = (X\setminus A)\cup(X\setminus B).
+\end{aligned}
+\end{equation}
+\end{document}
+% esimerkin loppu

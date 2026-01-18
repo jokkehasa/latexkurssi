@@ -1,0 +1,58 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+
+\section{Special cases}
+
+\subsection{$\mathbb{R}^2$ (ordinary two-dimensional case)}
+
+In the usual 2-dimensional space with the dot product, let $v=(v_1,v_2)$ and $u=(u_1,u_2)$.
+The Cauchy--Schwarz inequality is that
+\[
+(\langle u,v \rangle)^2 = (\|u\| \|v\| \cos\theta)^2 \le \|u\|^2 \|v\|^2
+\]
+where $\theta$ is the angle between $u$ and $v$.
+
+The form above is perhaps the easiest in which to understand the inequality, since the square of the cosine can be at most 1, which occurs when the vectors are in the same or opposite directions.
+It can also be restated in terms of the vector coordinates $v_1$, $v_2$, $u_1$ and $u_2$ as
+\[
+(u_1 v_1 + u_2 v_2)^2 \le (u_1^2 + u_2^2)\cdot(v_1^2 + v_2^2)
+\]
+where equality holds if and only if the vector $(u_1,u_2)$ is in the same or opposite direction as the vector $(v_1,v_2)$, or if one of them is the zero vector.
+
+\subsection{$\mathbb{R}^n$ ($n$-dimensional Euclidean space)}
+
+In Euclidean space $\mathbb{R}^n$ with the standard inner product, the Cauchy--Schwarz inequality is
+\[
+\left(\sum_{i=1}^n u_i v_i\right)^2
+\le \left(\sum_{i=1}^n u_i^2\right) \left(\sum_{i=1}^n v_i^2\right)
+\]
+The Cauchy--Schwarz inequality can be proved using only ideas from elementary algebra in this case.
+Consider the following quadratic polynomial in $x$
+\[
+0 \le (u_1 x + v_1)^2 + \cdots + (u_n x + v_n)^2
+= \left(\sum u_i^2\right)x^2 + 2\left(\sum u_i v_i\right)x + \sum v_i^2.
+\]
+Since it is nonnegative, it has at most one real root for $x$, hence its discriminant is less than or equal to zero.
+That is,
+\[
+\left(\sum(u_i v_i)\right)^2 - \sum u_i^2 \cdot \sum v_i^2 \le 0,
+\]
+which yields the Cauchy--Schwarz inequality.
+
+\subsection{$L^2$}
+
+For the inner product space of square-integrable complex-valued functions, one has
+\[
+\left|\int_{\mathbb{R}^n} f(x)\overline{g(x)} \, dx\right|^2
+\le \int_{\mathbb{R}^n} |f(x)|^2 \, dx \cdot \int_{\mathbb{R}^n} |g(x)|^2 \, dx.
+\]
+A generalization of this is the Hölder inequality.
+
+\end{document}

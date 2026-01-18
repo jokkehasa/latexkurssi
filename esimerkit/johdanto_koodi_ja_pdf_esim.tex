@@ -1,0 +1,42 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\newcommand{\vv}{\bar{v}}
+\newcommand{\vw}{\bar{w}}
+\newcommand{\R}{\mathbb{R}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% esimerkin alku
+Halutaan selvittää, virittävätkö vektorit $\vv_1=(1,-2,1)$, $\vv_2=(3,0,4)$, $\vv_3=(2,2,3)$ ja $\vv_4=(-1,-4,-6)$ avaruuden $\R^3$.
+
+\begin{enumerate}[label=\alph*)]
+
+\item \label{eka} Minkälaista yhtälöä on tutkittava? Kirjoita tätä yhtälöä vastaava yhtälöryhmä matriisimuodossa.
+
+\item Merkitään \ref{eka}-kohdan tutkittavassa yhtälössä mielivaltaista avaruuden $\R^3$ vektoria $\vw=(w_1,w_2,w_3)$. Yhtälöä vastaavaa matriisia muokkaamalla huomataan, että se on riviekvivalentti seuraavan matriisin kanssa:
+\[
+\begin{bmatrix}
+1 & 3 & 2 & -1 & | & w_1 \\
+0 & 1 & 1 & -5 & | & -w_1+w_3 \\
+0 & 0 & 0 & 24 & | & 8w_1+w_2-6w_3
+\end{bmatrix}.
+\]
+Virittävätkö tämän matriisin perusteella vektorit $\vv_1$, $\vv_2$, $\vv_3$ ja $\vv_4$ avaruuden $\R^3$? Perustele huolellisesti.
+
+\item Onko vektorijono $(\vv_1,\vv_2,\vv_3,\vv_4)$ avaruuden $\R^3$ kanta? Perustele vastauksesi.
+
+\end{enumerate}
+% esimerkin loppu
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% esimerkin alku
+Seuraavassa esitettävässä taulukossa \ref{taulukko:opiskelijat} on eritelty muutamien opiskelijoiden henkilötietoja.
+
+\begin{table}[hb!]
+
+\centering
+
+\caption{Opiskelijatietoja.}
+\label{taulukko:opiskelijat}
+
+\begin{tabular}{|r|cl|}
+\hline
+nimi & ikä & kotipaikkakunta \\
+\hline
+Anne & 25 & Pieksämäki \\
+Johanna & 22 & Forssa \\
+Miko & 30 & Kotka \\
+\hline
+\end{tabular}
+
+\end{table}
+
+Taulukko \ref{taulukko:opiskelijat} ei sisällä kaikkia nykyisiä opiskelijoita.
+
+% esimerkin loppu
+
+\end{document}

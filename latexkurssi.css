@@ -1,0 +1,503 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  counter-reset: tehtava;
+}
+
+h1, h2, h3 {
+}
+
+h1 {
+  margin: 0;
+  padding-top: 0.6em;
+  font-weight: normal;
+  font-size: 200%;
+}
+
+h1, nav, nav li, .esimbutton, .tehtbutton, .tehtcheckbox {
+  font-family: Ubuntu, Candara, Helvetica, sans-serif !important;
+}
+
+h2 {
+  font-size: 130%;
+  font-weight: normal;
+}
+
+h2, h3, p, li, .tehtava, dd, th, td {
+  font-family: Lato, Geneva, Calibri, sans-serif !important;
+}
+
+article code, .esimkoodi pre, .tehtava pre {
+  font-family: Inconsolata, Consolas, FreeMono, Courier, monospace !important;
+}
+
+article {
+  padding-left: 2em;
+  padding-right: 2em;
+}
+
+section {
+/*  margin-left: 2em;
+  margin-right: 2em;*/
+/*  padding: 1em 0;*/
+  border-top-style: dashed;
+  border-top-width: 1px;
+  border-top-color: #bb88bb
+}
+
+p a, li a, td a {
+/*  text-decoration: none;
+  font-weight: bold;*/
+  color: black;
+}
+
+p a:hover, li a:hover, td a:hover {
+  color: #220088;
+}
+
+dt {
+  padding-left: 1em;
+}
+
+dd {
+  margin-bottom: 0.5em;
+}
+
+table, table th {
+  border-width: 2px;
+  border-style: solid none;
+  border-collapse: collapse;
+}
+
+table {
+  margin: 0.5em 0;
+}
+
+.tyylitable, .tyylitable th, .tyylitable td {
+  border: none;
+}
+
+table td {
+  border-width: 1px;
+  border-color: #aaaaaa;
+  border-style: solid none;
+}
+
+table th, td {
+  padding: 0.2em 0.5em;
+  text-align: left;
+}
+
+li {
+  margin: 0.2em 0;
+}
+
+nav a {
+/*  font-size: 115%;*/
+  color: #220088;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.navbar {
+  position: fixed;
+  width: 0;  /* changed with javascript */
+  height: 100%;
+  z-index: 1;
+  overflow-y: auto;
+  background-color: #e0deee;
+  transition: 0.5s;
+}
+
+.navbaropen {
+  width: 100%;
+}
+
+.navbar ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  overflow-x: hidden;
+}
+
+.navbar li a {
+  display: block;
+  white-space: nowrap;
+  padding: 10px 10px 10px 15px;
+  font-size: 90%;
+/*  font-size: 18px;*/
+  border-bottom-style: solid;
+  border-width: 0.5px;
+}
+
+.navbar li a:hover {
+  text-decoration: none;
+}
+
+#navmenubtn {
+  position: fixed;
+  margin-left: 5px;
+  font-size: 30px;
+}
+
+#navmenubtn a {
+  color: #444444;
+  text-decoration: none;
+  text-shadow: 3px 5px 2px rgba(0, 0, 0, 0.4);
+}
+
+#navclosebtn a {
+  text-align: right;
+  font-size: 30px;
+  padding: 2px 15px 2px 0;
+/*  text-decoration: none;*/
+}
+
+.eteentaakse {
+  height: 1.5em;
+/*  margin-left: 2em;
+  margin-right: 2em;*/
+  margin-bottom: 5px;
+/*  padding-bottom: 50px;*/
+}
+
+.taakse {
+  float: left;
+}
+
+.eteen {
+  float:right;
+}
+
+.taakse::before {
+  content: "<< ";
+}
+
+.eteen::after {
+  content: " >>";
+}
+
+.esimerkki, .tehtava {
+  margin: 1em 0;
+  padding: 0.8em;
+  border-radius: 5px;
+  box-shadow: 2px 2px 6px 4px #aaaaaa;
+}
+
+.esimerkki {
+  background-color: #e0deee;
+}
+
+.tehtava {
+  /*background-color: #220088;*/
+  background-color: #300580;
+  color: #ffffaa;
+}
+
+.tehtava p {
+  margin: 0.5em 0;
+  font-style: italic;
+}
+
+.tehtava a {
+  color: currentColor;
+}
+
+.tehtava a:hover {
+  color: #359075;
+}
+
+
+.esimerkki h3, .tehtava h3 {
+  margin: 0;
+  font-size: 115%;
+  font-weight: normal;
+}
+
+.tehtava h3::after {
+  counter-increment: tehtava;
+  content: " " counter(tehtava);
+}
+
+/*.tehtava h3:hover {
+  cursor: pointer;
+}*/
+
+.esimkoodi pre, .tehtava pre {
+  margin: 0;
+  line-height: 1 !important;
+  padding: 0 !important;
+  background-color: white !important;
+  overflow: visible;
+}
+
+.esimkoodi code, .tehtava code {
+  white-space: pre-wrap !important;
+  line-height: 1 !important;
+}
+
+.esimerkki-nowrap pre {
+  white-space: pre;
+}
+
+.esimerkki-nowrap code {
+  white-space: pre !important;
+}
+
+.esimerkki-kokosivu .esimladottu {
+  height: 10em;
+}
+
+.esimerkki form, .tehtava form {
+  display: inline;
+}
+
+.esimkoodi, .esimladottu, .tehtkoodi, .tehtratkaisu {
+  padding: 0.5em;
+  margin: 0.7em 0;
+  background-color: white;
+  color: black;
+/*  font-size: 1.2em;
+  */
+  overflow-x: auto;
+}
+
+.esimkoodi, .esimladottu {
+  border-left-style: solid;
+}
+
+.esimkoodi {
+  border-color: #220088;
+}
+
+.esimladottu {
+  border-color: #228800;
+  overflow-y: auto;
+}
+
+.esimladottu img, .tehtladottu img {
+/*  width: 40em;*/
+}
+
+.tehtbuttonrow {
+  font-size: 80%;
+}
+
+.esimbutton, .tehtbutton {
+  display: inline;
+  text-align: center;
+  margin: 0.2em 0.5em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.esimbutton {
+  font-size: 90%;
+  border-style: solid;
+  border-width: 2px;
+  border-color: #220088;
+  background-color: white;
+  padding: 0.2em 0.4em;
+}
+
+.tehtbutton {
+  background-color: #e0deee;
+  padding: 0.3em 0.4em;
+  border-style: none;
+/*  font: inherit;*/
+}
+
+.tehtcheckbox {
+  display: inline-block;
+}
+
+.esimbutton:hover, .tehtbutton:hover {
+  transition: 0.3s;
+}
+
+.esimbutton:hover {
+  background-color: #220088;
+  color: white;
+  box-shadow: 0 2px 4px 2px rgba(0, 0, 0, 0.2);
+}
+
+.tehtbutton:hover {
+/*  background-color: #882200;*/
+  background-color: #056045;
+  color: white;
+  box-shadow: 0 2px 4px 2px rgba(0, 0, 0, 0.6);
+}
+
+.tehtkoodi, .tehtratkaisu {
+  display: none;  /* toggled with javascript */
+  border-radius: 5px;
+}
+
+.esimkoodikehys {
+  position: relative;
+}
+
+.naytakokobutton {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  padding: 0 0.5em;
+  border-style: solid none none solid;
+  border-width: 1px;
+  border-color: #e0deee;
+  border-radius: 5px 0 0 0;
+}
+
+.naytakokobutton a {
+  color: black;
+  text-decoration: none;
+}
+
+.piilokoodi {
+  display: none;  /* toggled with javascript */
+/*  background-color: #f8f0ff;*/
+}
+
+.tyylihuom, .enghuom {
+  margin: 1em 0;
+  border-style: solid;
+  border-width: 5px;
+  overflow-x: auto;
+}
+
+.tyylihuom {
+  border-color: #eeeec0;
+}
+
+.enghuom {
+  border-color: #eec0ee;
+}
+
+.tyylihuom th, .enghuom th {
+  padding: 0.5em 0.5em 0.5em 1em;
+}
+
+.tyylihuom img {
+  width: 50px;
+}
+
+.enghuom img {
+  width: 35px;
+}
+
+/*.tyylihuom p::before {
+  content: "Huom! ";
+  font-weight: bold;
+}
+
+.enghuom p::before {
+  content: "Huom! ";
+  font-weight: bold;
+}
+*/
+
+.tyylihuom td, .enghuom td {
+  padding: 0 0.5em;
+}
+
+.tekijatiedot {
+  font-size: small;
+  color: gray;
+  text-align: right;
+  margin: 0;
+  padding-top: 1ex;
+}
+
+@media only screen and (min-width: 768px) {
+  article {
+    margin-left: 280px;
+  }
+
+  table th, td {
+    padding: 0.2em 1em;
+  }
+
+  .navbar {
+    width: 280px;
+  }
+
+  .navbar li a {
+    border-style: none;
+    font-size: 100%;
+  }
+
+  .navbar li a:hover {
+    background-color: #220088;
+    color: white;
+    transition: 0.2s;
+  }
+
+/*  .navbar ul {
+    padding-top: 1em;
+  }*/
+
+  #navmenubtn, #navclosebtn {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  article {
+    padding-left: 1.5em;
+    padding-right: 1em;
+    transition: 0.5s;
+  }
+
+  .tyylihuom img {
+    width: 40px;
+  }
+
+  .enghuom img {
+    width: 30px;
+  }
+
+  .tyylihuom th, .enghuom th {
+    padding: 5px 5px 5px 10px;
+    display: block;
+  }
+
+  .tyylihuom td, .enghuom td {
+    padding: 0;
+  }
+
+  .tyylihuom p, .enghuom p {
+    margin: 5px 0;
+  }
+
+  .taakse::before, .eteen::after {
+    content: none;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  .tyylihuom img {
+    width: 30px;
+  }
+
+  .enghuom img {
+    width: 20px;
+  }
+
+  .taakse::before, .eteen::after {
+    content: none;
+  }
+}
+
+@media only screen and (max-height: 510px) {
+  .navbaropen {
+    width: 95%;
+  }
+}

@@ -1,0 +1,28 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\usepackage{enumitem}
+
+\begin{document}
+
+Seuraavatkin ovat värejä:
+\begin{itemize}
+\item[-] vihreä
+\item[*] keltainen.
+\end{itemize}
+
+Tässä hieman tyylitelty luettelo (vaatii enumitem-pakkauksen):
+\begin{enumerate}[label=\alph*),leftmargin=2cm,itemsep=0mm]
+\item marginaali on suurempi
+\item kohtien välit ovat pienempiä.
+\end{enumerate}
+
+\end{document}
+% esimerkin loppu

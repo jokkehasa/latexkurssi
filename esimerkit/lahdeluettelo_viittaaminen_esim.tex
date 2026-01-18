@@ -1,0 +1,25 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\usepackage[backend=biber,style=numeric]{biblatex}
+
+\usepackage{csquotes}  % jotta lähteiden lainausmerkit tulevat oikein
+
+\addbibresource{viitteet.bib}
+
+\begin{document}
+
+Tässä dokumentissa käytettävät viitteet on määritelty \texttt{viitteet.bib}-nimisessä tiedostossa. Esimerkiksi teokset \cite{WilesFermat} ja \cite{FeynmanEtAl} sisältävät paljon mielenkiintoista tietoa.
+
+\printbibliography
+
+\end{document}
+% esimerkin loppu
+

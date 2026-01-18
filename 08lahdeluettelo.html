@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="lahdeluettelo">
+
+<section id="lahdeluettelo_ja_viittaaminen">
+
+<h2>Lähdeluettelo ja viittaminen</h2>
+
+<p>
+<strong>Huom.</strong> Tämän luvun esimerkit eivät käänny automaattisesti Overleafissa, ellei viitetiedostoja ladata Overleafiin erikseen. Ohjeita viitetiedoston lataamisesta Overleafiin löytyy <a href="#viitteet_overleafissa">alempaa</a>.
+
+<p>
+Tässä luvussa tutustutaan lyhyesti lähdeluettelon luomiseen Latex-dokumenttiin. Latex-dokumentin lähdeluettelo luodaan BibLatex-ohjelmalla, joka voi olla asennettu järjestelmään Latexin mukana. Jos ohjelmaa ei ole asennettu, se on asennettava erikseen.
+
+<p>
+Lähdeluettelon ja viitteiden laatimiseksi kirjoittajan tulee
+<ol>
+<li>kutsua <em>dokumentin</em> esittelyosassa <em class="pakkaus">biblatex</em>-pakkausta ja valita lähdeluettelon ja viittausten tyyli
+<li>laatia erillinen <code>.bib</code>-tyyppinen <em>viitetiedosto</em>, joka sisältää tarvittavat lähteet
+<li>kääntää <em>viitetiedosto</em> Biber- tai BibTex-ohjelmalla
+<li>kutsua viitetiedostoa <em>dokumentissa</em>
+<li>viitata lähteisiin <em>dokumentissa</em> <code>\cite</code>-komennolla
+<li>lisätä lähdeluettelo <em>dokumenttiin</em> <code>\printbibliography</code>-komennolla.
+</ol>
+
+<p>
+Seuraavassa esimerkin dokumentissa viitataan kahteen lähteeseen. Lähteet on määritelty erillisessä viitetiedostossa. (Esimerkkiä ei voi avata Overleafissa, koska se käyttää viitetiedosta, josta Overleaf ei tiedä.)
+
+<div class="esimerkki" id="lahdeluettelo_viittaaminen_esim">
+</div>
+
+<p>
+Kutsuttaessa <em class="pakkaus">biblatex</em>-pakkausta valitaan samalla myös viittaustyyli. Viittaustyyli on yleensä alakohtainen: esimerkiksi matematiikan artikkeleissa tavallisin viittaustyyli on &rdquo;numeric&rdquo;. Eri viittaustyyleistä lisää <a href="#viittaustyylit">alempana</a>.
+
+<p>
+Pakkauksen kutsumisen jälkeen kerrotaan BibLatexille <code>\addbibresource</code>-komennolla, missä <em>viitetiedostoissa</em> lähdeviitteet on kuvailtu. Kommennolle annetaan pilkuilla eroteltu lista <code>.bib</code>-päätteisistä tiedostoista. Yleensä riittää viitata yhteen tiedostoon, mutta jos kirjoittaja pitää yllä monimutkaista eri alojen teoksia sisältävää viitetietokantaa, voi olla tarpeellista hakea viitteitä useammasta tiedostosta. Viitetiedoston sisällön luomisesta kerrotaan <a href="#viitetiedosto">jäljempänä</a>.
+
+<p>
+Kun viitetiedosto on luotu, se käännetään Biber-ohjelmalla samaan tapaan kuin Latex-dokumentti käännetään Latex- tai PdfLatex-ohjelmalla. Miten tämä käytännössä tapahtuu, riippuu käyttöjärjestelmästä ja käytettävästä Latex-editorista. Yksi mahdollisuus on kirjoittaa komentoriville komento
+<blockquote><code>
+biber viitetiedosto.bib
+</code></blockquote>
+<p>
+Jos Biber-ohjelmaa ei ole asennettu, voi käyttää myös vanhempaa BibTex-ohjelmaa. Tällöin on annettava <em class="pakkaus">biblatex</em>-pakkausta kutsuttaessa lisäasetukseksi <code>backend=bibtex</code> asetuksen <code>backend=biber</code> sijaan.
+
+<p>
+Lähteisiin viitataan tekstin joukossa <code>\cite</code>-komennolla. Komennon argumentiksi annetaan teoksen kutsumanimi, joka on määritelty <code>.bib</code>-tiedostossa. Komennolle voi myös antaa hakasuluissa lisäohjeen, jos viitettä halutaan tarkentaa esimerkiksi sivunumerolla. Alla on tästä esimerkki.
+
+<div class="esimerkki" id="lahdeluettelo_lisatekstit_esim">
+</div>
+
+<p>
+Itse lähdeluettelo lisätään <code>\printbibliography</code>-komennolla, yleensä dokumentin loppuun ennen mahdollisia liitteitä. BibLatex valitsee automaattisesti lähdeluetteloon vain ne lähteet, joihin tekstissä viitataan.
+
+<div class="tyylihuom">
+<p>
+Käytettäessä <em class="pakkaus">biblatex</em>-pakkausta yhdessä <em class="pakkaus">babel</em>-kielipakkauksen kanssa, suositellaan ladattavaksi myös <em class="pakkaus">csquotes</em>-pakkaus. Tämä pakkaus pitää huolen siitä, että lähdeluettelossa mahdollisesti esiintyvät lainausmerkit ladotaan dokumentissa käytettävän kielen mukaisesti.
+</div>
+
+<p>
+BibLatex ei ole ainoa ohjelma, jota voidaan käyttää lähdeluettelon luomiseen, mutta tässä ohjeessa ei käsitellä muita tapoja. BibLatexin edeltäjä oli BibTex, jota monet edelleen käyttävät. BibTexin komennot ovat hieman erilaiset, mutta viitetiedostojen rakenne on samanlainen joitakin pieniä eroja lukuun ottamatta, joten näiden ohjelmien käyttäjät voivat käyttää samoja viitetietokantoja usein ilman muutoksia. Lisäksi Latex-kielessä on myös omat komennot lähdeviitteiden luomiseksi suoraan ilman erillistä viitetiedostoa, mutta tämä tapa viitteiden lisäämiseen on kömpelö eikä mahdollista samoihin lähteisiin viittaamista useissa eri dokumenteissa.
+
+</section>
+
+<section id="viitetiedosto">
+<h2>Viitetiedosto</h2>
+
+<p>
+Viitteiden erottaminen itse dokumentista omaan tiedostoonsa on hyödyllistä, koska tällöin samoja viitteitä voidaan käyttää useassa dokumentissa ilman erillistä kopiointia ja valikointia. Latex lisää dokumenttiin automaattisesti vain ne viitteet, joihin dokumentissa viitataan. Kirjoittaja voi tällöin kätevästi ylläpitää tietokantaa usein käyttämistään viitteistä ja antaa Latexin valita lähdeluetteloon kulloinkin tarvittavat viitteet.
+
+<p>
+Varsinkin jos käyttää paljon lähdeviitteitä, kannattaa opetella käyttämään jotain viitteidenhallintaohjelmaa, jolla viitteitä voi selata ja järjestellä helposti. Esimerkiksi <a href="http://www.jabref.org/">JabRef</a> on ilmaiseksi ladattava ohjelma, jolla voi helposti tuottaa BibLatexin tarvitseman <code>.bib</code>-tyyppisen viitetiedoston. Muita yleisesti käytettyjä ohjelmia ovat esimerkiksi RefWorks, EndNote ja Mendeley. On kuitenkin hyvä tietää, millä tavoin <code>.bib</code>-tiedosto rakentuu, jos esimerkiksi joutuu joskus tekemään sellaiseen muokkauksia käsin.
+
+<p>
+Seuraavassa on esimerkki viitetiedostosta, jota tämän sivun aikaisemmat esimerkit käyttävät. Se sisältää täsmälleen kaksi viitettä, yhden kirjan ja yhden artikkelin.
+
+<blockquote><pre><code>
+@article {WilesFermat,
+    AUTHOR = {Wiles, Andrew},
+     TITLE = {Modular elliptic curves and {F}ermat's last theorem},
+   JOURNAL = {Ann. of Math. (2)},
+  FJOURNAL = {Annals of Mathematics. Second Series},
+    VOLUME = {141},
+      YEAR = {1995},
+    NUMBER = {3},
+     PAGES = {443--551},
+      ISSN = {0003-486X},
+       DOI = {10.2307/2118559},
+       URL = {https://doi.org/10.2307/2118559},
+}
+
+@book{FeynmanEtAl,
+  title={Quantum mechanics and path integrals},
+  author={Feynman, Richard P and Hibbs, Albert R and Styer, Daniel F},
+  year={2010},
+  publisher={Courier Corporation}
+}
+</code></pre></blockquote>
+
+<p>
+Kukin lähdeviite kirjoitetaan tiedostoon omana <em>tietueenaan</em>. Tietue aloitetaan lähteen tyypillä, jota merkitään @-symbolilla. Alla on joitakin tavallisimpia lähdetyyppejä:
+<ul>
+<li><code>article</code> &ndash; lehtiartikkeli
+<li><code>book</code> &ndash; kirja
+<li><code>incollection</code> &ndash; artikkeli tai nimetty luku kirjassa
+<li><code>inproceedings</code> &ndash; artikkeli konferenssijulkaisussa
+<li><code>thesis</code> &ndash; gradu, väitöskirja tai muu opinnäytetyö
+<li><code>online</code> &ndash; pelkästään verkossa julkaistu teos
+<li><code>unpublished</code> &ndash; teos, joka ei ole virallisesti julkaisu
+<li><code>misc</code> &ndash; teos, joka ei sovi mihinkään tyyppiin.
+</ul>
+
+<p>
+Tietueen alkuun tulee lähteen kutsumanimi, jonka saa valita itse vapaasti. Kutsumanimi on se nimitys, jolla lähteeseen viitataan dokumentissa <code>\cite</code>-komennolla.
+
+<p>
+Kutsumanimen jälkeen lähdetietueeseen kirjataan <em>kenttiä</em>, joista BibLatex rakentaa varsinaiset lähdeviitteet käyttäjän valitseman viittaustyylin mukaisesti. Kaikkien kenttien sisältämää tietoa ei käytetä kaikissa viittaustyyleissä, mutta kirjoittajan ei tarvitse välittää tästä; BibLatex valitsee kentät automaattisesti. Kentät riippuvat hieman myös siitä, minkätyyppinen lähde on kyseessä. Seuraavassa on lueteltu joitakin kenttiä:
+<ul>
+<li><code>author</code> &ndash; tekijät (muodossa &rdquo;sukunimi, etunimi&rdquo;, useampi tekijä erotellaan &rdquo;and&rdquo;-sanalla)
+<li><code>title</code> &ndash; teoksen nimi tai otsikko
+<li><code>year</code> &ndash; julkaisuvuosi
+<li><code>booktitle</code> &ndash; kirjan nimi, jossa teos julkaistu (jos kirjan osana)
+<li><code>journal</code>, <code>volume</code>, <code>number</code> &ndash; lehden nimi, osa ja numero
+<li><code>pages</code> &ndash; artikkelin sivunumerot
+<li><code>publisher</code> &ndash; julkaisija
+<li><code>DOI</code> &ndash; digital object identifier, pysyvä tunniste elektronisille julkaisuille.
+</ul>
+
+<p>
+Mahdollisia lähdetyyppejä ja niihin liittyviä kenttiä on todella paljon. Tarkempia ohjeita ja esimerkkejä löytyy verkosta esimerkiksi hakusanoilla &rdquo;biblatex entry types&rdquo;.
+
+<p>
+Kannattaa tutkia, saako käyttämästään viitteidenhakupalvelusta viitteet ladattua suoraan sopivassa muodossa. Esimerkiksi Google Scholar sekä matemaatikkojen käyttämä MathSciNet-palvelu tarjoavat viitteille BibTex-muodon, jonka voi kopioida ja lisätä sellaisenaan <code>.bib</code>-viitetiedostoon.
+
+</section>
+
+<section id="viittaustyylit">
+<h2>Viittaustyylit</h2>
+
+<p>
+Eri julkaisuissa saatetaan lähdeviitteet ja lähdeluettelo muotoilla eri tavoin. Toisissa viitataan lähteisiin numerolla, toisissa esimerkiksi tekijän nimellä ja vuosiluvulla. BibLatexia käytettäessä ei kirjoittajan tarvitse itse muotoilla kutakin lähdeviitettä oikealla tavalla, vaan BibLatex hoitaa muotoilun automaattisesti, kunhan sille kerrotaan, mitä tyyliä halutaan käyttää.
+
+<p>
+Viittaustyyli valitaan antamalla BibLatexille sopiva <code>style</code>-lisäasetus. Tavallisimpia viittaustyylejä ovat
+<ul>
+<li><code>numeric</code> &ndash; numeroidut viitteet, yleisesti käytössä matematiikassa ja tietojenkäsittelytieteessä
+<li><code>alphabetic</code> &ndash; viitteessä tekijöiden nimikirjaimet ja julkaisuvuosi
+<li><code>authoryear</code> &ndash; viitteessä tekijän koko nimi sekä julkaisuvuosi.
+</ul>
+
+<p>
+Alla on tämän sivun ensimmäinen esimerkki uudelleen &rdquo;alphabetic&rdquo;-tyylillä.
+
+<div class="esimerkki" id="lahdeluettelo_aakkosellinen_esim">
+</div>
+
+<p>
+Monet tieteelliset lehdet vaativat käytettäväksi Amerikan psykologiliiton käyttämää APA-viittaustyyliä. BibLatexilla APA-tyylin voi ottaa käyttöön lisäasetuksella <code>style=apa</code>. Viitetiedoston kääntämiseen on APA-tyylin kanssa käytettävä Biber-ohjelmaa.
+
+</section>
+
+<section id="viitteet_overleafissa">
+<h2>Lähdeviitteiden käyttö Overleafissa</h2>
+
+<p>
+Overleaf-palvelussa voi käsitellä myös lähdeluettelon sisältäviä Latex-dokumentteja. Tällöin viitetiedostot on kuitenkin ladattava Overleaf-sivustolle, ja tämä vaatii sivustolle kirjautumista. Lataaminen tapahtuu dokumentin muokkaussivun ylälaidassa olevan &rdquo;Project&rdquo;-valikon kautta.
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

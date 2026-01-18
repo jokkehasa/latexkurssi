@@ -1,0 +1,37 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\usepackage{amsthm}
+
+\theoremstyle{definition}
+\newtheorem{maar}{Määritelmä}
+
+\theoremstyle{plain}
+\newtheorem{lause}[maar]{Lause}
+
+\begin{document}
+
+\begin{maar}
+Ykköstä suurempi kokonaisluku on \emph{alkuluku}, jos se on jaollinen vain ykkösellä tai itsellään. 
+\end{maar}
+
+\begin{lause}
+Alkulukuja on ääretön määrä.
+\end{lause}
+
+\begin{proof}
+Tehdään vastaoletus, että jokin äärellinen joukko $\{p_1,\dots,p_n\}$ sisältää kaikki alkuluvut.
+Luku $p_1\cdots p_n+1$ on suurempi kuin mikään luvuista $p_1,\dots,p_n$, joten oletuksen mukaan se ei ole alkuluku.
+Se ei kuitenkaan ole myöskään jaollinen millään luvuista $p_1,\dots,p_n$, mikä on ristiriita.
+Täten mikään äärellinen joukko ei sisällä kaikkia alkulukuja, joten alkulukuja on ääretön määrä. 
+\end{proof}
+
+\end{document}
+% esimerkin loppu

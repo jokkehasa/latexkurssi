@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+
+<article id="kuvat_ja_taulukot">
+
+<section id="kuvien_liittaminen">
+<h2>Kuvien liittäminen</h2>
+
+<p>
+<strong>Huom.</strong> Tämän luvun esimerkit, jotka sisältävät kuvia, eivät käänny automaattisesti Overleafissa, ellei kuvaa ladata Overleafiin erikseen. Kaikissa esimerkeissä käytetyn leijonan kuvan voi ladata omalle koneelleen <a href="esimerkit/193px-Lion_waiting_in_Namibia.jpg">tästä linkistä</a> (huomioi kuvan <a href="#kuvien_kayttooikeudet">käyttöoikeudet</a>). Ohjeita kuvan lataamisesta Overleafiin löytyy <a href="#kuvat_overleafissa">alempaa</a>.
+
+<p>
+Kuvan liittäminen Latex-dokumenttiin onnistuu komennolla <code>\includegraphics</code>. Sitä varten on ladattava <em class="pakkaus">graphicx</em>-pakkaus. (Huomaa pakkauksen nimen lopussa oleva x-kirjain.)
+Latex asettaa kuvan juuri siihen kohtaan, jossa <code>\includegraphics</code>-komento tekstissä esiintyy. Usein kuva halutaan keskittää, jolloin on käytettävä <code>center</code>-ympäristöä.
+
+<div class="esimerkki" id="kuvatjataulukot_kuva_esim">
+</div>
+
+<p>
+Jos kuva ei ole alun perin oikean kokoinen, sen kokoa voi säädellä <code>\includegraphics</code>-komennolle annettavalla lisäasetuksella, joita ovat <code>width</code>, <code>height</code> ja <code>scale</code>. Ensimmäinen määrää kuvan leveyden sivulla ja toinen korkeuden. Leveys ja korkeus annetaan lukuna mittayksiköineen. Kolmas lisäasetus <code>scale</code> määrää mittasuhteen, jolla kuvan alkuperäistä kokoa muutetaan. Mittasuhde annetaan desimaalilukuna.
+
+<div class="esimerkki" id="kuvatjataulukot_kuvanskaalaus_esim">
+</div>
+
+<p>
+Kuten edellisestä esimerkistä nähdään, mittayksiköt kirjoitetaan Latex-komennoissa suoraan luvun perään. Mahdollisia yksiköitä ovat muun muassa
+<ul>
+<li><code>mm</code> &ndash; millimetri
+<li><code>cm</code> &ndash; senttimetri
+<li><code>in</code> &ndash; tuuma (1 in = 25,4 mm)
+<li><code>pt</code> &ndash; piste (1 mm = 2,84 pt).
+</ul>
+
+<p>Lisäksi mittayksikkönä voidaan käyttää komentoja <code>\textwidth</code>, <code>\textheight</code>, <code>\paperwidth</code> ja <code>\paperheight</code>, jotka viittaavat kukin tekstin tai paperikoon leveyteen tai korkeuteen. Mittayksiköistä kerrotaan lisää <a href="10ulkoasu.html#mitat">myöhemmässä osiossa</a>.
+
+<div class="esimerkki" id="kuvatjataulukot_sivunleveydenkaytto_esim">
+</div>
+
+</section>
+
+<section id="kuvatyypit">
+<h2>Kuvatyypit</h2>
+
+<p>
+Kuvan liittäminen Latex-dokumenttiin on suoraviivainen toimenpide, kunhan kuvan tiedostotyyppi on oikeanlainen. Jos kuva tuotetaan itse, se kannattaa tallentaa jo valmiiksi oikeassa tiedostotyypissä. Jos taas kuva on saatu jostain muusta lähteestä, se täytyy ehkä muuttaa toiseen tyyppiin.
+
+<p>
+Tiedostotyyppiä valittaessa kannattaa kiinnittää huomiota siihen, onko kuva ns. <em>vektorigrafiikkakuva</em> vai <em>bittikarttakuva</em>. Vektorigrafiikkakuvat soveltuvat kaavioiden ja muiden viivapiirrosten esittämiseen: ne ovat korkealaatuisia ja niiden tiedostokoko on yleensä pieni. Lisäksi vektorigrafiikkakuva näyttää hyvältä kaikissa mittakaavoissa, sillä se ei &rdquo;pikselöidy&rdquo;. Bittikarttakuvat taas soveltuvat esimerkiksi valokuvien tai muiden sellaisten kuvien esittämiseen, jotka eivät koostu selkeistä erillisistä viivoista tai muista kuvioista. Bittikarttakuvia ei kannata suurentaa tai pienentää kovin paljon, sillä tällöin kuvan laatu kärsii.
+
+<p>
+Alla on vierekkäin sama kuva tallennettuna vektorigrafiikka- ja bittikarttamuodossa. Jos kokeilet suurentaa sivua, huomaat, miten bittikarttamuodon laatu kärsii.
+
+<p>
+<img src="esimerkit/Pythagorean.svg" style="width: 20em; padding: 0 2em">
+<img src="esimerkit/Pythagorean.png" style="width: 20em; padding: 0 2em">
+
+<p>
+Hieman lisävaivaa saattaa aiheutua siitä, että tiedostotyyppi on myös valittava sen mukaan, millä ohjelmalla Latex-koodi käännetään valmiiksi dokumentiksi. Ohjelman voi yleensä valita käytettävän editorin asetuksista. Tyypillisimmin nykyään käytetään <code>pdflatex</code>-ohjelmaa, joka kääntää lähdekoodin suoraan PDF-tiedostoksi. Tämä ohjelma hyväksyy tiedostotyypiksi JPG- ja PNG-tiedostot, jotka soveltuvat bittikarttakuville, sekä PDF-muodon, joka soveltuu vektorigrafiikkaan.
+
+<p>
+Toinen mahdollisuus on käyttää <code>latex</code>-ohjelmaa, joka kääntää lähdekoodin DVI-tiedostoksi, josta sen voi edelleen kääntää PDF-tiedostoksi toisella ohjelmalla. Tällöin kuva on annettava EPS-muodossa, joka soveltuu ensisijaisesti vektorigrafiikkakuville. Kuitenkin myös bittikarttakuvia voi muuntaa EPS-muotoon.
+
+<!--p>
+Seuraavasta taulukosta voi tarkistaa, missä muodossa kuvan on oltava, jotta se voidaan liittää Latex-dokumenttiin. Tiedostomuodon näkee kuvan tiedostonimen päätteestä.
+
+<table>
+<tr>
+<th>kääntäjä<th>vektorigrafiikka<th>bittikartta
+<tr>
+<td>pdflatex<td style="text-align: center"><code>.pdf</code><td style="text-align: center"><code>.jpg</code> tai <code>.png</code>
+<tr>
+<td>latex<td style="text-align: center"><code>.eps</code><td style="text-align: center">&ndash;
+</table-->
+
+</section>
+
+<section id="taulukoiden_liittaminen">
+<h2>Taulukoiden liittäminen</h2>
+
+<p>
+Taulukoita voidaan liittää tekstiin <code>tabular</code>-ympäristöä käyttämällä. Taulukko tulee tekstissä juuri siihen kohtaan, missä ympäristö on määritelty. Se voidaan keskittää <code>center</code>-ympäristön avulla aivan kuten kuvatkin.
+
+<p>
+Ympäristön aloituskomennolle annetaan lisäasetuksena aaltosulkeissa (<code>{&hellip;}</code>) sarakemäärittely. Sarakemäärittelyssä jokainen kirjain vastaa yhtä saraketta. Kirjain kertoo, millä tavalla kyseisen sarakkeen sisältö tasataan. Vaihtoehdot ovat:
+<ul>
+<li><code>l</code> &ndash; tasaa vasemmalle
+<li><code>r</code> &ndash; tasaa oikealle
+<li><code>c</code> &ndash; keskitä
+</ul>
+
+<p>
+Näissä vaihtoehdoissa sarake tulee automaattisesti niin leveäksi, että leveimmän solun teksti mahtuu soluun rivittymättä.
+
+<div class="esimerkki" id="kuvatjataulukot_tekstitaulukko_esim">
+</div>
+
+<p>
+Jokaisella rivillä solut erotetaan toisistaan et-merkillä (<code>&</code>). Jokainen rivi puolestaan lopetetaan kahdella takakenoviivalla (<code>\\</code>). Kuten tavallista, yksittäiset rivinvaihdot eivät lähdekoodissa merkitse mitään, mutta niitä kannattaa käyttää koodin luettavuuden parantamiseksi.
+
+<p>
+Vaakaviivan rivien väliin saa komennolla <code>\hline</code>. Sarakkeiden väliset pystyviivat asetetaan sarakemäärittelyssä kirjoittamalla tasauskirjainten väliin pystyviiva (<code>|</code>).
+
+<div class="tyylihuom">
+<p>
+Pystyviivojen käyttö taulukoissa ei useinkaan ole välttämätöntä. Niiden poisjättäminen taulukoista yleensä selkiyttää ulkoasua, joten käytä pystyviivoja säästellen.
+</div>
+
+<p>
+Taulukoita voidaan käyttää myös matematiikkatilassa. Tällöin käytetään <code>array</code>-ympäristöä, joka toimii aivan samoin kuin <code>tabular</code>-ympäristö. Jos taulukon asettaa yhtälöriville, se keskittyy automaattisesti, kuten yhtälötkin.
+
+<div class="esimerkki" id="kuvatjataulukot_matematiikkataulukko_esim">
+</div>
+
+<!--p>
+Tasauskirjaimen sijasta voidaan sarakemäärittelyyn kirjoittaa myös <code>p{&hellip;}</code>. Tämä luo kiinteän levyisen sarakkeen, jonka teksti rivittyy automaattisesti. Haluttu leveys kirjoitetaan aaltosulkeisiin. Leveyden asettamisessa voi käyttää samoja mittayksiköitä kuin kuvien koon asettamisen yhteydessä edellä.
+
+<div class="esimerkki" id="kuvatjataulukot_kiinteasarake_esim">
+</div-->
+</section>
+
+<section id="taulukon_muokkaaminen">
+<h2>Taulukon ulkoasun muokkaaminen</h2>
+
+<p>
+Latex tarjoaa perusasetuksilla varsin rajalliset keinot taulukoiden luomiseen. Toisinaan kirjoittaja saattaa haluta käyttää leveämpiä rivejä tai paksumpia viivoja. Tekstin voi haluta tasata eri soluissa eri tavoin, ja suuri taulukko täytyy toisinaan jakaa usealle sivulle. Tällaisia tarpeita varten on saatavilla erilaisia pakkauksia, ja ohjeita näiden käyttöön löytyy helposti verkosta etsimällä.
+
+<p>
+Alla olevassa esimerkissä on luotu tyylikäs taulukko <em class="pakkaus">booktabs</em>-pakkauksen avulla. Tämä pakkaus kannattaa ottaa käyttöön, jos dokumentissa haluaa käyttää taulukoita. Sen avulla esimerkiksi eri paksuisten vaakaviivojen tuottaminen on helppoa, ja lisäksi viivojen ympärille jää sopivasti tilaa. Pakkaus tarjoaa valmiina kolmenlaisia viivoja:
+<ul>
+<li><code>\toprule</code>, käytetään taulukon yläreunana
+<li><code>\bottomrule</code>, käytetään taulukon alareunana
+<li><code>\midrule</code>, käytetään vaakaviivoina taulukon keskellä.
+</ul>
+
+<div class="esimerkki" id="kuvatjataulukot_tyylikastaulukko_esim">
+</div>
+
+<!-- p>
+Lisäksi pakkauksen avulla on helppoa luoda uudenlaisia viivoja. Esimerkiksi komennolla <code>\midrule[\heavyrulewidth]</code> luodaan viiva, jota voi käyttää taulukon keskellä mutta joka on hieman paksumpi. -->
+
+</section>
+
+<section id="kelluvat_ympäristot">
+<h2>Kelluvat ympäristöt</h2>
+
+<p>
+Monisivuisessa tekstissä ei kuvaa tai taulukkoa kannata yleensä sijoittaa kiinteästi johonkin tiettyyn kohtaan tekstiä. Jos kuva tai taulukko nimittäin ei mahdu samalle sivulle edeltävän tekstin kanssa, sivun loppuun saattaa jäädä rumasti tyhjää tilaa. Sen sijaan käytetään ns. <em>kelluvia ympäristöjä</em>. Kelluva ympäristö asettuu automaattisesti johonkin sopivaan kohtaan tekstiä niin, että teksti virtaa sivulta toiselle ilman ongelmia.
+Kuvia vastaava kelluva ympäristö on nimeltään <code>figure</code> ja taulukoita vastaava <code>table</code>.
+
+<p>
+Kuva tai taulukko keskitetään <code>\centering</code>-komennolla. Otsikkoteksti puolestaan luodaan <code>\caption</code>-komennolla. Otsikon voi sijoittaa kuvan tai taulukon alle tai päälle, mutta sen on oltava <code>figure</code>- tai <code>table</code>-ympäristön sisällä.
+
+<div class="esimerkki" id="kuvatjataulukot_taulukkoymparisto">
+</div>
+
+<p>
+Jos kuvaan tai taulukkoon liittää otsikkotekstin <code>\caption</code>-komennolla, Latex numeroi tämän otsikkotekstin automaattisesti. Tällöin otsikkoon voi myös lisätä viitteen <code>\label</code>-komennolla samalla tavoin kuin esimerkiksi dokumentin lukuihin, ja viittaaminen tapahtuu vastaavalla <code>\ref</code>-komennolla (ks. viittaamiseen liittyviä ohjeita <a href="03teksti2.html#teksti_viittaukset">aikaisemmasta luvusta</a>). Dokumentin kaikista numeroiduista kuva- ja taulukko-otsikoista voi myös luoda kuva- ja taulukkoluettelot <code>\listoffigures</code>- ja <code>\listoftables</code>-komennoilla. Näihin komentoihin ei syvennytä tässä ohjeessa.
+
+<p>
+Huomaa, että viittaus tehdään nimenomaan kuvan tai taulukon otsikkotekstiin, ja tämän vuoksi <code>\label</code>-komento on sijoitettava <code>\caption</code>-komennon jälkeen.
+
+<div class="esimerkki" id="kuvatjataulukot_viittaus">
+</div>
+
+<p>
+Kuten edellä mainittiin, Latex sijoittelee kelluvat ympäristöt oman makunsa mukaan. Latexille voi kuitenkin antaa ylimääräisen parametrin, jolla suositellaan tiettyä sijoittelua muiden kustannuksella. Näitä parametreja voi liittää yhden tai useampia, ja Latex yrittää ottaa suositukset huomioon mahdollisuuksien mukaan:
+<ul>
+<li><code>h</code> &ndash; yritä asettaa siihen kohtaan ladottua tekstiä, jossa se on lähdetekstissä
+<li><code>t</code> &ndash; yritä asettaa sivun ylälaitaan
+<li><code>b</code> &ndash; yritä asettaa sivun alalaitaan
+<li><code>p</code> &ndash; aseta erilliselle sivulle, joka sisältää vain kelluvia ympäristöjä eikä lainkaan tekstiä
+<li><code>!</code> &ndash; älä välitä &rdquo;hyvistä&rdquo; asetteluohjeista vaan tee kaikkesi yrittääksesi noudattaa annettuja suosituksia.
+</ul>
+
+<div class="esimerkki" id="kuvatjataulukot_sijoittaminen">
+</div>
+
+<p>
+Latex ei välttämättä pysty noudattamaan sijoittelusuosituksia. Tällöin kirjoittajan on joko hyväksyttävä Latexin ehdotus tai hän voi yrittää sijoittaa kelluvan ympäristön johonkin toiseen kohtaan lähdetekstiä.
+
+<div class="tyylihuom">
+<p>
+Jos dokumentissa on paljon kuvia tai taulukoita, kelluvien ympäristöjen kanssa pääsee helposti taiteilemaan tosissaan. Ympäristöt ladotaan nimittäin siinä järjestyksessä kuin ne esiintyvät lähdetekstissä, ja toisinaan ne voivat kasautua monen sivun päähän, kun tekstistä ei tahdo löytyä niille sopivaa tilaa. Yleensä ongelmista kuitenkin selviää esimerkiksi siirtämällä kelluvan ympäristön vähän aikaisempaan kohtaan lähdetekstiä.
+<p>
+Kuvia tai taulukoita ei kannata yrittää väkisin asettaa juuri siihen kohtaan, jossa niihin tekstissä viitataan. Tieteellisessä tekstissä on joka tapauksessa viitattava kuviin esimerkiksi kirjoittamalla &rdquo;Kuvassa 1 nähdään&hellip;&rdquo; Tämän vuoksi ei ole suurta väliä sillä, missä kohdassa tekstiä kuva itse asiassa sijaitsee.
+</div>
+
+</section>
+
+<section id="kuvat_overleafissa">
+<h2>Kuvien käyttö Overleafissa</h2>
+
+<p>
+Overleaf-palvelussa voi muokata myös kuvia sisältäviä Latex-dokumentteja. Tällöin kuvat on kuitenkin ladattava Overleaf-sivustolle, ja tämä vaatii sivustolle kirjautumista. Lataaminen tapahtuu dokumentin muokkaussivun ylälaidassa olevan &rdquo;Project&rdquo;-valikon kautta.
+
+</section>
+
+<section id="kuvien_kayttooikeudet">
+<h2>Tämän sivun kuvien käyttöoikeudet</h2>
+
+<p>
+Kuvat ovat englanninkielisestä Wikipediasta.
+<ul>
+<li>
+Leijonan kuva: <a rel="nofollow" class="external text" href="http://flickr.com/photos/27109510@N00">Kevin Pluck</a> - <a href="//commons.wikimedia.org/wiki/Flickr" class="mw-redirect" title="Flickr">Flickr</a>: <a rel="nofollow" class="external text" href="http://flickr.com/photos/27109510@N00/11232963">The King</a>., <a href="http://creativecommons.org/licenses/by/2.0" title="Creative Commons Attribution 2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=755560">linkki</a>.
+<li>
+Pythagoraan lause: <a href="https://en.wikipedia.org/wiki/User:Wapcaplet" class="extiw" title="en:User:Wapcaplet">en:User:Wapcaplet</a> - transwikied from en:. Alkuperäinen kuva: <a href="https://en.wikipedia.org/wiki/User:Michael_Hardy" class="extiw" title="en:User:Michael Hardy">en:User:Michael Hardy</a>, skaalannut ja värit ja kirjaimet lisännyt <a href="https://en.wikipedia.org/wiki/User:Wapcaplet" class="extiw" title="en:User:Wapcaplet">en:User:Wapcaplet</a>, svg-muotoon muokannut <a href="https://fr.wikipedia.org/wiki/Utilisateur:Steff" class="extiw" title="fr:Utilisateur:Steff">fr:Utilisateur:Steff</a>, värit ja fontin muuttanut <a href="https://de.wikipedia.org/wiki/Leo2004" class="extiw" title="de:Leo2004">de:Leo2004</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/" title="Creative Commons Attribution-Share Alike 3.0">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=640875">linkki</a>.
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

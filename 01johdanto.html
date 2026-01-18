@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script -->
+<script src="jquery-3.0.0.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+
+<article id="johdanto">
+
+<section id="johdanto_ohjeesta">
+<h2>Tästä ohjeesta</h2>
+
+<p>
+Tämä ohje on tarkoitettu Latex-ladontajärjestelmän itseopiskeluun sellaiselle henkilölle, joka ei ole sitä koskaan aikaisemmin käyttänyt. Ohje on kirjoitettu sillä tavoin, että lukija oppisi mahdollisimman nopeasti kirjoittamaan Latexin avulla perustekstiä, joka ei vaadi monimutkaisia muotoiluja. Aiheet ja esimerkit on ensisijaisesti suunnattu luonnontieteiden ja matematiikan tarpeisiin, mutta lukijalta ei edellytetä vahvoja ohjelmointi- tai tietojenkäsittelytaitoja.
+
+<p>
+Latex on hyvin monipuolinen järjestelmä eikä mikään ohje kata sen kaikkia ulottuvuuksia. Tästä ohjeesta on tietoisesti riisuttu kaikki sellainen, mikä ei näy aloittelevan kirjoittajan jokapäiväisessä käytössä. Ohje lähtee liikkeelle tekstin kirjoittamisen perusasioista, ja vähitellen mukaan otetaan lisää yksityiskohtia. Ohjeeseen ei kuitenkaan ole pyritty sisällyttämään kaikkea esimerkiksi matemaattisen lopputyön kirjoittamiseen vaadittavaa erityistietoa. Tällaista erityistietoa löytää nykyään vaivattomasti verkosta, ja ohje pyrkiikin opastamaan lukijan etsimään itse tietoa tarvitsemistaan yksityiskohdista.
+
+<p>
+Ohje on tekstin ja esimerkkien osalta valmis, mutta sitä kehitetään vielä. Tehtäviä löytyy vain muutamasta ensimmäisestä osiosta; niitä lisätään myöhemmin. Ohjeen toiminnallisuutta kehitetään myös ja kaikki palaute on tervetullutta.
+
+</section>
+
+<section id="johdanto_latex">
+<h2>Mitä Latex on?</h2>
+
+<p>
+Latex (äännetään <em>&rsquo;lateh&rsquo;</em>) on <em>ladontajärjestelmä</em>, joka on suunniteltu korkealaatuisten tieteellisten dokumenttien luomiseen. Järjestelmä koostuu monista osista, joista kaikista käytetään tämän ohjeen puitteissa vapaasti termiä &rdquo;Latex&rdquo;. Latex on siis muun muassa
+<ul>
+<li><em>merkkauskieli</em>, jonka komennoilla paljaaseen lähdetekstiin voi liittää ominaisuuksia kuten lihavoinnin, erikoismerkkejä, kaavoja tai otsikkorakenteen
+<li><em>tietokoneohjelma</em>, joka muuntaa merkinnöillä varustetun lähdetekstin (eli <em>lähdekoodin</em>) valmiiksi PDF-dokumentiksi kaikkine ominaisuuksineen
+<li><em>kaavatyökalu</em>, joka soveltuu monipuolisuutensa ja tehokkuutensa vuoksi erittäin hyvin matematiikan kirjoittamiseen.
+</ul>
+
+<p>
+Alla on esimerkki Latexilla tuotetusta dokumentista. Ensimmäisessä laatikossa näkyy lähdekoodi, jonka Latex-kieltä osaava kirjoittaa laatiakseen matematiikan koetehtävän. Värit eivät liity kieleen, vaan ne on lisätty hahmottamisen helpottamiseksi. Toisessa laatikossa näkyy valmis PDF-dokumentti, jonka Latex-ohjelma tuottaa.
+
+<div class="esimerkki" id="johdanto_koodi_ja_pdf_esim">
+</div>
+
+<p>
+Esimerkistä voidaan tehdä muutamia huomioita.
+<ul>
+<li>Tekstin joukossa on <em>komentoja</em>, jotka alkavat <code>\</code>-merkillä, kuten <code>\item</code>, <code>\ref</code> ja <code>\vv</code>. Komentojen sijaan valmiiseen dokumenttiin tulostuu jotain muuta. Edellä mainitut komennot tuottavat dokumenttiin järjestyksessä uuden luettelokohdan, viittauksen a)-kohtaan ja vektorimerkinnän.
+<li>Jotkin komennot ovat muotoa <code>\begin{&hellip;}</code> tai <code>\end{&hellip;}</code>. Näiden väliin jäävää osaa kutsutaan <em>ympäristöksi</em>. Esimerkissä näkyy esimerkiksi <em>enumerate</em>-ympäristö, joka aikaansaa luettelon sekä <em>bmatrix</em>-ympäristö, joka tuottaa matriisin.
+<li>Luettelokohtia tai ristiviittauksia ei numeroida käsin, vaan Latex numeroi kohdat automaattisesti siinä järjestyksessä kuin ne esiintyvät ja valitsee oikean kirjaimen ristiviittaukseen.
+<li>Matematiikkamerkinnät ympäröidään joko dollarimerkein (<code>$</code>) tai hakasulkukomennoin (<code>\[&hellip;\]</code>), ja lopputulos on ammattimaisen näköistä.
+</ul>
+
+<!-- p>
+Esimerkin lähdekoodista näkyy vain se osa, joka näkyy tekstinä PDF-dokumentissa. Lähdekoodin oikeassa alakulmassa on &hellip;-nappula, josta painamalla saa näkyviin koko lähdetiedoston. Lähdetiedoston alku sisältää erilaisia määrittelyjä, jotka liittyvät mm. dokumentin ulkoasuun. Lähdetiedoston rakenteesta lisää <a href="">alempana</a>. -->
+
+</section>
+
+<section id="johdanto_erot">
+
+<h2>Latex ei ole tekstinkäsittelyohjelma</h2>
+
+<p>
+Dokumentin tuottaminen Latexilla eroaa perinteisen tekstinkäsittelyohjelman käytöstä monella tapaa:
+<ul>
+<li>aluksi kirjoitetaan lähdekoodi, joka sitten &rdquo;käännetään&rdquo; valmiiksi dokumentiksi
+<li>lähdekoodia kirjoittaessa lopputuloksen muotoilua ei näe ennen kääntämistä
+<li>tuloksena syntyvää PDF-dokumenttia voi lukea kaikilla laitteilla mutta ei enää muokata.
+</ul>
+
+<p>
+Yllä mainittujen erojen johdosta Latexin käytön aloittaminen saattaa tuntua hankalalta. Vaikeuksista pääsee kuitenkin nopeasti yli, kun tottuu ajatukseen, että lopputulosta ei tarvitse nähdä tekstiä kirjoittaessa. Latexin käyttämisen hyötyjä tekstinkäsittelyohjelmiin ovat esimerkiksi seuraavat:
+<ul>
+<li>matemaattisten kaavojen tuottaminen on nopeaa ja vaivatonta
+<li>lähdeviittaukset, viittaukset kuviin ja taulukoihin, sisällysluettelot, hakemistot sekä ristiviittaukset eri lukuihin ja toisille sivuille hoituvat Latexilla helposti
+<li>Latex on suunniteltu varta vasten tekstin tyylikkääseen ladontaan, ja Latexilla tuotetun dokumentin ulkoasu onkin yleensä parempi kuin tekstinkäsittelyohjelmalla tuotetun
+<li>matemaattisten alojen tieteelliset julkaisut yleensä vaativat, että käsikirjoitukset laaditaan Latexilla
+<li>Latex-kieltä käytetään muuallakin, kun halutaan latoa matemaattisia kaavoja: esimerkiksi Wikipedia ja monet muut verkkosivut käyttävät <a href="https://www.mathjax.org/">MathJax</a>-ohjelmaa, jonka avulla matemaattiset kaavat voi lisätä sivulle suoraan Latex-kielellä.
+</ul>
+
+<!--p>
+TÄHÄN ANNOTOIDUT ESIMERKKIKUVAT LATEXILLA JA TEKSTINKÄSITTELYOHJELMALLA KIRJOITETUISTA DOKUMENTEISTA
+-->
+
+</section>
+
+<section id="johdanto_tiedoston_rakenne">
+<h2>Latex-tiedoston rakenne</h2>
+
+<p>
+Latex-kielinen lähdekoodi kirjoitetaan tavalliseen tekstitiedostoon, jonka tiedostopäätteeksi valitaan <code>.tex</code>. Tekstitiedoston voi laatia tavallisella tekstieditorilla (esim. Notepad), mutta helpompaa on käyttää erityisesti Latex-koodin kirjoittamiseen suunniteltuja ohjelmia. Näistä ohjelmista on lisätietoa <a href="#johdanto_latexin_kayttaminen">alempana</a>.
+
+<p>
+Seuraavassa esimerkissä on kokonainen Latex-tiedosto, nimeltään <code>johdanto_tutustu_esim.tex</code>.
+
+<div class="esimerkki" id="johdanto_tutustu_esim">
+</div>
+
+<p>
+Jokainen Latex-tiedosto koostuu kahdesta osasta:
+<ol>
+<li><em>Esittelyosa</em> (englanniksi <em class="engterm">preamble</em>). Esittelyosassa määritellään dokumentin yleiset asetukset kuten sivun mitat, tekstin kieli ja fontit sekä määritellään omia komentoja tai ladataan käyttöön lisäkomentoja esimerkiksi harvinaisempia matematiikkamerkintöjä varten. Esittelyosa (ja koko tiedosto) alkaa <code>\documentclass</code>-komennolla, jolla määritellään dokumenttityyppi (lisätietoja <a href="03teksti2.html#teksti_dokumenttityypit">myöhemmässä luvussa</a>). Tämän jälkeen ladataan käyttöön tarvittavat <em>pakkaukset</em> (englanniksi <em class="engterm">package</em>), joiden avulla määritellään mm. kieliasetukset (myös kieliasetuksista lisää <a href="03teksti2.html#teksti_kieliasetukset">myöhemmässä luvussa</a>).
+<li><em>Varsinainen dokumentti</em>. Esittelyosan jälkeen varsinainen teksti kirjoitetaan komentojen <code>\begin{document}</code> ja <code>\end{document}</code> väliin. Ainoastaan näiden komentojen väliin kirjoitettu teksti näkyy lopputuloksessa.
+</ol>
+
+</section>
+
+<section id="johdanto_latexin_kayttaminen">
+<h2>Latexin käyttäminen</h2>
+
+<p>
+Latexilla kirjoittamista varten tarvitset periaatteessa vain tekstieditorin sekä Latex-käännösohjelman. Kannattaa kuitenkin asentaa koneelleen valmis ohjelmistopaketti, joka sisältää sekä käännösohjelman että erityisesti Latexin kirjoittamiseen suunnitellun editorin ja lisäksi yleisimmin tarvittavat lisäpakkaukset. Tällaisia on ilmaiseksi ladattavissa lukuisia eri nimisiä. Yleisimmin käytettyjä on esitelty oheisessa taulukossa.
+
+<table>
+<tr>
+<th>Ohjelmiston nimi<th>Käyttöjärjestelmä<th>Kommentti
+<tr>
+<td><a href="http://www.xm1math.net/texmaker/">Texmaker</a><td>Linux, Win, Mac OS<td>Hyvä peruseditori, paljon kirjoittamista helpottavia automaattisia toimintoja
+<tr>
+<td><a href="http://texstudio.sourceforge.net/">TeXstudio</a><td>Linux, Win, Mac OS<td>Samankaltainen kuin Texmaker, erot lähinnä makuasioita
+<tr>
+<td><a href="http://www.tug.org/texworks/">TeXworks</a><td>Linux, Win, Mac OS<td>Hieman yksinkertaisempi editori, ottanut mallia TeXShopista
+<tr>
+<td><a href="http://kile.sourceforge.net/">Kile</a><td>Linux<td>Monipuolinen ja helppokäyttöinen editori Linux-ympäristöön, paljon automaattisia toimintoja
+<tr>
+<td><a href="http://pages.uoregon.edu/koch/texshop/">TeXShop</a><td>Mac OS<td>Macbookin mukana tuleva yksinkertainen editori, ei automaattista komentojen syöttämistä
+</table>
+
+<p>
+Jos olet jonkin luonnontieteellisen alan yliopisto-opiskelija, yliopistosi tietokoneille on yleensä asennettu valmiiksi jokin Latex-järjestelmä. Lisätietoja kannattaa kysyä tietojärjestelmien tukihenkilöstöltä, opettajilta tai toisilta opiskelijoilta.
+
+<p>
+Hiljattain Latex on raivannut tiensä myös pilvipalveluihin. Latexia voi käyttää esimerkiksi <a href="https://www.overleaf.com/">Overleaf-verkkosivulla</a> ilman, että tarvitsee asentaa omalle koneelleen mitään. Overleaf tarjoaa myös mahdollisuuden luoda ja muokata dokumentteja yhteistyössä Google Driven tapaan. Toinen mainitsemisen arvoinen pilvieditori on <a href="https://www.sharelatex.com/">ShareLaTeX</a>.
+
+</section>
+
+<section id="johdanto_ohjeen_kayttaminen">
+<h2>Tämän ohjeen käyttäminen</h2>
+
+<p>
+Kuten yllä mainittiin, tämä ohje on tarkoitettu Latex-ladontajärjestelmän käytön itseopiskeluun. Ohjetta kannattaa lukea järjestyksessä alusta loppuun. Ohjetta ei ole kirjoitettu kaikenkattavaksi vaan ennemminkin sellaiseksi, jonka avulla pääsee nopeasti ja kevyesti alkuun Latexin opiskelussa.
+
+<p>
+Ohje sisältää runsaasti esimerkkejä. Jokaisessa esimerkissä on kaksi ikkunaa, joista ensimmäisessä näkyy lähdekoodi ja toisessa valmis PDF-dokumentti. Tilan säästämiseksi lähdekoodista näkyy yleensä vain se osa, joka on esimerkin kannalta mielenkiintoinen. Oikean alakulman kolmella pisteellä merkitystä painikkeesta saa näkyviin koko lähdekoodin.<!-- Samaten PDF-dokumentista näkyy yleensä vain se osa sivusta, jolla on tekstiä.-->
+
+<div class="esimerkki" id="johdanto_esimerkki_esim">
+</div>
+
+<p>
+Esimerkkien alalaidassa on kaksi painiketta. Ensimmäinen avaa kyseisen esimerkin Overleaf-palvelussa, jossa esimerkkiä pääsee itse muokkaamaan ja kokeilemaan. Toisesta painikkeesta voi ladata esimerkin itselleen <code>.tex</code>-tiedostona, jotta sitä voi kokeilla omalla koneellaan.
+
+<p>
+Esimerkkien lisäksi ohje sisältää tehtäviä. Tehtäviä kannattaa tehdä sitä mukaa kuin lukeminen edistyy. Tehtävät voi tehdä joko avaamalla ne Overleafissa tai lataamalla tiedoston itselleen samoin kuin esimerkit. Lisäksi tehtävän lähdekoodin saa näkyviin valitsemalla &rdquo;Näytä koodi&rdquo;. Ratkaisuehdotuksen saa vastaavasti näkyviin valitsemalla &rdquo;Näytä ratkaisu&rdquo;. Tehtävän tehtyään kannattaa vilkaista, vastaako oma ratkaisu ehdotusta.
+
+<div class="tehtava" id="teht_johdanto_esimerkki">
+</div>
+
+<p>
+Tehtävätyyppejä on erilaisia. Yksinkertaisimmillaan tehtävässä pyydetään lisäämään tai korjaamaan jokin Latex-komento lähdekoodiin. Haastavammissa tehtävissä täytyy itse luoda tekstiä joko mallin tai tehtävänannon mukaan. Lisäksi osa tehtävistä on tiedonhakutehtäviä, joissa harjoitellaan etsimään tietoja sellaisista Latexiin liittyvistä aiheista, joita tämä ohje ei sisällä.
+
+<p>
+Ohje sisältää myös kaksi testiä. Ensimmäinen sijoittuu suunnilleen ohjeen puoliväliin, ja sillä voi testata, osaako Latexin kirjoittamisen perusperiaatteet. Toinen testi on ohjeen lopussa. Kun osaa vastata oikein toisen testin kysymyksiin, osaa jo luoda tieteellisiä dokumentteja Latexilla vaivatta ja pystyy tarvittaessa etsimään lisäohjeita.
+
+</section>
+
+<section id="johdanto_lahteita">
+<h2>Lähteitä verkossa</h2>
+
+<p>
+Koska mikään Latex-ohje ei ole kaikenkattava, on tärkeää osata etsiä tietoa itse. Internet on tulvillaan hyviä lähteitä tiedonhakuun, ja muutamia keskeisimmistä lähteistä on koottu oheiseen listaan. Näitä lähteitä kannattaa käyttää myös tämän ohjeen tiedonhakutehtäviä tehdessä, jotta lähteet tulevat tutuiksi. Lista ei ole kuitenkaan millään tavalla kattava, vaan siihen on valikoitu ainoastaan muutamia ohjeen laatijan mielestä keskeisimpiä lähteitä.
+
+<ul>
+<li><a href="https://www.google.fi/">Google-hakukone</a>
+<li>StackExchangen Latex-kysymyksille omistettu <a href="http://tex.stackexchange.com/">kyselypalsta</a>
+<li>Englanninkielinen Overleaf-sivuston <a href="https://www.overleaf.com/latex/learn/free-online-introduction-to-latex-part-1">oppimateriaali</a>
+<li>Edellistä seikkaperäisempi ShareLatex-sivuston <a href="https://www.sharelatex.com/learn">oppimateriaali</a>
+<li>Hyvin kattava mutta aloittelijalle hieman raskaslukuinen klassikkoteksti <a href="https://www.cs.tut.fi/lintula/manual/TeX/TeXdoc/latex/general/lyhyt/lyhyt2e.pdf">Pitkänpuoleinen johdanto Latex2e:n käyttöön</a>
+<li>American Mathematical Societyn Latexia varten suunnitteleman <em class="pakkaus">amsmath</em>-matematiikkapakkauksen <a href="http://www.tug.org/teTeX/tetex-texmfdist/doc/latex/amsmath/amsldoc.pdf">opas</a>
+<li><a href="http://detexify.kirelabs.org/">Detexify-työkalu</a>, jolla voi hakea matemaattiselle symbolille Latex-komentoa oman piirroksen perusteella
+</ul>
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

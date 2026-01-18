@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<!-- script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script -->
+<script src="jquery-3.0.0.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="tyyliohjeita">
+
+<div class="tyylihuom">
+<p>
+Tähän osioon on kerätty tavallisimpia aloittelevan Latex-kirjoittajan tekstissä esiintyviä tyylillisiä virheitä. Useimpia näistä on jo käsitelty aiemmissa osissa.
+
+<p>
+Näitä tyylivirheitä voi olla vaikea huomata, koska lähdekoodi kääntyy ja ensi näkemältä teksti saattaa näyttää oikealta. Kyse on kuitenkin yksityiskohdista, jotka tuottavat tottuneelle lukijalle epäsiistin vaikutelman. Lisäksi virheet voivat korostua joissakin tilanteissa.
+</div>
+
+<section id="rivinvaihdot">
+<h2>Rivinvaihdot</h2>
+
+<p>
+Kuten aiemmista osioista on käynyt ilmi, Latex vaihtaa riviä automaattisesti, kun teksti saavuttaa sivun reunan. Rivinvaihtoa <em>ei siis pidä tehdä käsin</em>, vaikka siihen onkin olemassa Latex-komento. Tilanteissa, joissa haluaisi valita itse rivinvaihtokohdan, on yleensä jokin muu tapa hoitaa asia. Seuraavia tilanteita on jo käsitelty ohjeen aiemmissa osissa, mutta kootaan niitä vielä tähän kertauksen vuoksi.
+<ul>
+<li><strong>Kirjoittaja haluaa vaihtaa kappaleen.</strong> <a href="02teksti1.html#teksti_valistykset">Kappaleenvaihto</a> on eri asia kuin rivinvaihto. Latexilla kappaleenvaihto tehdään lisäämällä lähdetekstiin kaksi rivinvaihtoa. Käännetyssä dokumentissa Latex sisentää kappaleen ensimmäisen rivin.
+<li><strong>Kirjoittaja haluaa luetella asioita allekkain.</strong> <a href="03teksti2.html#teksti_luettelot">Luettelon</a> laatimiseen voi käyttää <code>itemize</code>- tai <code>enumerate</code>-ympäristöjä ja luettelon ominaisuuksia voi säädellä <em class="pakkaus">enumitem</em>-pakkauksen avulla.
+<li><strong>Kirjoittaja haluaa aloittaa yhtälörivin.</strong> <a href="04matematiikka.html#matematiikka_matematiikkatila">Yhtälörivin</a> aloittaminen esimerkiksi komennolla <code>\[</code> katkaisee automaattisesti meneillään olevan tekstirivin, joten tekstiriviä ei tarvitse lopettaa käsin. Varo kuitenkin aloittamasta samalla uutta kappaletta, eli älä jätä lähdetekstiin kokonaista tyhjää riviä ennen yhtälöriviä.
+<li><strong>Kirjoittaja haluaa varmistaa oikean tavutuksen.</strong> Latex huolehtii <a href="03teksti2.html#teksti_tavutus">tavutuksesta</a>, kunhan <a href="03teksti2.html#teksti_kieliasetukset">kieliasetukset</a> on valittu oikein. Jos Latex ei osaa tavuttaa jotakin sanaa, tavutusvihjeen voi antaa <code>\hyphenation</code>-komennolla tai paikallisesti komennolla <code>\-</code>.
+<li><strong>Kirjoittaja haluaa välttää rivinvaihdon esimerkiksi luvun ja yksikön välissä.</strong> <a href="02teksti1.html#teksti_valistykset">Rivinvaihdon estämiseksi</a> voi käyttää <em>sitovaa välilyöntiä</em>, jonka saa aikaan kirjoittamalla väliyönnin sijaan <code>~</code>, esimerkiksi <code>3~cm</code>. Tällöin Latex ei lisää rivinvaihtoa kyseiseen kohtaan.
+</ul>
+
+<p>
+Alla on esimerkkejä edellä kuvatuista tilanteista.
+
+<div class="esimerkki" id="tyyli_rivinvaihdot_esim">
+</div>
+
+<p>
+Rivinvaihdon voi kuitenkin toisinaan joutua tekemään käsin, jos tekstiä täytyy muotoilla tiettyyn muotoon, esimerkiksi osoitetta kirjoitettaessa. Tällöin rivi lopetetaan <code>\\</code>-komennolla, samalla tavoin kuin monirivisen yhtälön tapauksessa. Seuraavassa on tästä esimerkki.
+
+<div class="esimerkki" id="tyyli_rivin_katkaisu_esim">
+</div>
+</section>
+
+<section id="tekstin_korostukset">
+<h2>Tekstin tehosteet</h2>
+
+<p>
+Käytä <a href="02teksti1.html#teksti_tehosteet">tekstin tehostamiseen</a> komentoja <code>\emph</code> (kursiivi) ja <code>\textbf</code> (lihavointi). Komento <code>\emph</code> ottaa huomioon ympärillä olevan tekstin: jos korostettava teksti on jo kursiivin ympäröimä, korostettava teksti tulostuu suorana.
+
+<div class="esimerkki" id="teksti_tehosteet_esim">
+</div>
+
+<p>
+Jos välttämättä haluaa käyttää kursiivia ympäröivästä tekstistä riippumatta, voi käyttää <code>\textit</code>-komentoa. Vanhentuneita <code>\bf</code>- tai <code>\it</code>-komentoja ei pidä käyttää.
+
+</section>
+
+<section id="erikoismerkit_muistutus">
+<h2>Kolme pistettä ja muut erikoismerkit</h2>
+
+<p>
+<a href="02teksti1.html#teksti_erikoismerkit">Erikoismerkit</a> syötetään omilla komennoillaan. Tekstinkäsittelyohjelmiin tottuneelta jää helposti huomaamatta, että painetussa tekstissä kolme pistettä eli niin sanottu <em>ellipsi</em> (&hellip;) on oma symbolinsa. Tekstinkäsittelyohjelma korvaa yleensä automaattisesti kolme peräkkäin kirjoitettua pistettä ellipsisymbolilla. Latexissa tämän symbolin saa aikaan komennolla <code>\dots</code>.
+
+<p>
+Toinen asia, joka jää helposti huomaamatta ovat puoli- ja kokolainausmerkit (&rsquo; ja &rdquo;). Tekstinkäsittelyohjelma korvaa nämäkin usein automaattisesti symboleilla, jotka riippuvat dokumentin kielestä. Suomen kielessä käytetään oikealle kaartuvia lainausmerkkejä sekä lainauksen alussa että lopussa. Nämä saa aikaan yhdellä tai kahdella näppäimistön heittomerkillä (<code>'</code> tai <code>''</code>).
+
+<p>
+Alla olevasta esimerkistä voi tarkastella, miltä oikein ja väärin ladotut ellipsit ja lainausmerkit näyttävät.
+
+<div class="esimerkki" id="tyyli_erikoismerkit_esim">
+</div>
+
+</section>
+
+
+<section id="tyhja_tila">
+
+<h2>Riviväli, kappaleväli, marginaalit ja muu tyhjä tila</h2>
+
+<p>
+Dokumenttityypistä riippuen Latex asettaa sivun marginaalit ja valitsee tekstiin mielestään sopivat rivi- ja kappalevälit. Kirjoittajalla saattaa olla halu poiketa näistä, mutta yleensä se ei ole tarpeellista. Muuttamalla näitä kokoasetuksia saattaa huomaamattaan poiketa tekstilajin standardeista tai pahimmassa tapauksessa jopa heikentää tekstin luettavuutta.
+
+<p>
+Alla on joitakin tavallisimpia tapauksia, joissa on syytä käyttää harkintaa ennen kuin lähtee muuttamaan Latexin oletusasetuksia.
+<ul>
+<li><strong>Tyhjän tilan lisääminen kappaleiden väliin.</strong> Monissa tekstinkäsittelyohjelmissa on oletusasetuksena, että tekstikappaleiden väliin jätetään hieman tyhjää. Samaa tapaa käytetään yleensä verkkosivuilla, kuten myös tässä ohjeessa. Tyhjän tilan jättäminen selventää tekstin jakokohtia ja sopii lyhyeen, katkonaiseen tekstiin, josta eri osien on tarkoitus pistää silmään. Kuitenkaan pidempään, sujuvaan ja juonta kannattelevaan tekstiin kuten kirjaan, artikkeliin tai opinnäytetyöhön tämä tyyli ei ole luonteva. Sen sijaan kappaleet erotetaan toisistaan sisentämällä niiden ensimmäinen rivi. Tämä onkin Latexin oletusasetuksena.
+<li><strong>Tekstirivin pidentäminen.</strong> Joskus kirjoittajasta saattaa tuntua, että Latexin tekstirivi jää lyhyeksi, koska marginaalit ovat niin leveät. Marginaaleja ei kuitenkaan kannata välttämättä lähteä pienentämään käsin. Voi nimittäin olla, että Latexin valinta on oikea: lukijan kannalta on yleensä miellyttävintä, jos paperille tulostettu tekstirivi on noin 45&ndash;75 merkkiä pitkä. Tämä voi tuntua kirjoittajasta liian lyhyeltä, erityisesti tietokoneen ruudulla katsottaessa, mutta kannattaa laskea rivin merkkien määrä ennen kuin pidentää riviä.
+<li><strong>Marginaalien kaventaminen.</strong> Toinen syy marginaalien leveyteen voi olla, että dokumenttityypin oletuspaperikoko on väärä. Monet dokumenttityypit käyttävät oletuksena amerikkalaista standardikokoa <em>letter</em>, joka on hieman A4-kokoa leveämpi. Tästä syystä letter-kokoon sopivat leveät marginaalit kaventavat A4-paperilla tekstiriviä liikaa. Asia korjaantuu valitsemalla eurooppalaisia kokoja käyttävä KOMA-Script-dokumenttityyppi kuten <code>scrartcl</code>.
+</ul>
+
+<p>
+On kuitenkin tilanteita, joissa kokoasetuksia on muutettava. Esimerkiksi raportin tai opinnäytetyön vastaanottaja saattaa vaatia tiettyä riviväliä tai marginaalikokoa. Näistä kerrotaan tarkemmin <a href="10ulkoasu.html">myöhemmässä luvussa</a>.
+
+</section>
+
+<section id="valit_matematiikassa">
+<h2>Välit matematiikassa</h2>
+
+<p>
+Latex osaa latoa matematiikkatilassa kaavat kauniisti ottaen huomioon mm. operaattoreiden ja sulkeiden vaatimat ylimääräiset välistykset. Yhtälörivillä lisättyyn tekstiin Latex ei kuitenkaan osaa ottaa kantaa, ja tällöin väliä on lisättävä käsin esimerkiksi <code>\quad</code>-komennolla. Tästä on esimerkkejä <a href="04matematiikka.html#matematiikka_teksti_yhtalorivilla">matematiikan ladontaan liittyvässä luvussa</a>.
+
+<p>
+Seuraavassa on esimerkkejä joistakin tavallisista tilanteista, joissa kirjoittajan on oltava erityisen tarkkana lähdekoodia kirjoittaessaan, jotta Latex osaa asetella välit oikein. Esimerkkejä on avattu lisää alempana.
+
+<div class="esimerkki" id="tyyli_valit_matematiikassa_esim">
+</div>
+
+<ul>
+<li><strong>Desimaalipilkku.</strong> Latex tulkitsee pilkun matematiikkatilassa luettelon erottimeksi ja lisää sen perään pienen välin. Desimaalipilkun jälkeen väliä ei haluta, joten pilkku on asetettava aaltosulkeisiin: <code>3{,}14</code>. Toinen vaihtoehto on käyttää <em class="pakkaus">icomma</em>-pakkausta.
+<li><strong>Kaksoispiste funktion määrittelyssä.</strong> Latex tulkitsee kaksoispisteen relaatioksi, jonka molemmille puolille asetetaan samankokoiset välit. Funktion lähtö- ja maalijoukkojen määrittelyssä kaksoispiste on kuitenkin tavallinen välimerkki, jota ennen ei suomen kielessä tule välilyöntiä. Siksi funktion määrittelyssä tulee käyttää kaksoispisteen paikalla <code>\colon</code>-komentoa.
+<li><strong>Pystyviiva joukkomerkinnässä.</strong> Pystyviiva on Latexissa esimerkiksi itseisarvoja kuvaava merkki, joka ladotaan kiinni ympäröivään tekstiin. Joukkomerkinnöissä pystyviivaa käytetään kuitenkin erottamaan joukkoa määrittelevä ehto. Tällöin tulee käyttää pystyviivan sijaan <code>\mid</code>-komentoa, jonka Latex ympäröi automaattisesti molemmin puolin välilyönnillä.
+<li><strong>Operaattorit.</strong> Latex osaa latoa välin oikein operaattorin ympärillä vain, jos se tietää kyseessä olevan operaattori. Operaattoreita ovat funktionimet, kuten <code>sin</code> ja <code>cos</code>, sekä binäärioperaattorit, kuten <code>+</code> ja <code>×</code>. Alla on muutamia ohjeita, joiden avulla saat Latexin ymmärtämään, että kyseessä on operaattori.
+<ul>
+<li>Kun käytät standardifunktioita, Latex luultavasti tuntee funktionimen ja voit käyttää vastaavaa komentoa, kuten <code>\sin</code>, <code>\max</code> tai <code>\det</code>.
+<li>Jos Latexissa ei ole käyttämällesi funktiota omaa komentoa, määrittele se itse esittelyosassa komennolla <code>\DeclareMathOperator</code>. Tämä vaatii <em class="pakkaus">amsmath</em>-pakkauksen.
+<li>Jos tarvitset funktiota vain kerran etkä halua määritellä sitä varten omaa komentoa, saat Latexin tulkitsemaan matematiikkatilassa minkä tahansa sanan funktionimeksi komennolla <code>\operatorname</code>.
+<li>Omia binäärioperaattoreita varten voi matematiikkatilassa käyttää komentoa <code>\mathbin</code>. Vastaavasti omia relaatiosymboleja varten on olemassa komento <code>\mathrel</code>. Näitä kuitenkin tarvitaan äärimmäisen harvoin, koska Latexin oma symbolivalikoima on niin hyvin varustettu.
+</ul>
+<li><strong>Avoimet välit.</strong> Varsinkin suomalaisessa koulumatematiikassa avoimia välejä merkitään yleensä &rdquo;väärin päin&rdquo; olevilla hakasuluilla. Latex latoo näitä ympäröivät välit huonosti, koska se odottaa avaavan hakasulun (<code>[</code>) olevan aina vasemmassa reunassa ja sulkevan (<code>]</code>) oikeassa. Tilanteen voi korjata kirjoittamalla pelkkien hakasulkeiden sijaan <code>\left]</code> ja <code>\right[</code>. (Jos käytät avoimia välejä tekstissä usein, kannattaa niitä varten määritellä oma komento.)
+<li><strong>Relaatio- ja operaattorisymbolit reunassa.</strong> Toisinaan Latex ei osaa lisätä tarvittavaa väliä esimerkiksi yhtäsuuruusmerkin ympärille, jos sen toiselta puolelta tuntuu puuttuvan jotain. Näin käy tavallisimmin silloin, kun relaatiosymboli on tasausmerkin vieressä ja tasausmerkki aloittaa rivin. Tällaisissa tilantessa rivi tulisikin aloittaa relaatiosymbolilla ja tasausmerkki asettaa vasta relaatiosymbolin jälkeen. Lopulta jos mikään muu keino ei toimi, Latexin saa tulkitsemaan symbolin relaatioksi asettamalla sen viereen tyhjät aaltosulkeet: <code>{}={}</code>.
+</ul>
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

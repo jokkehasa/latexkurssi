@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="kokonaisuus">
+
+<section id="jakaminen_tiedostoihin">
+<h2>Dokumentin jakaminen tiedostoihin</h2>
+
+<p>
+Latex-dokumentit koostuvat yleensä useasta tiedostosta. Tällöin yksi tiedostoista on <em>päätiedosto</em>, loput <em>alitiedostoja</em>. Päätiedosto on se tiedosto, joka käännetään pdf-dokumentiksi. Alitiedostot voivat olla esimerkiksi tyyli- tai kuvatiedostoja, mutta ne voivat sisältää myös osia tekstistä. Tyylitiedostoja käsitellään <a href="#pakkaukset">alempana</a> ja kuvatiedostojen liittämiseen palataan <a href="07kuvatJaTaulukot.html">myöhemmässä luvussa</a>.
+
+<p>
+Laajoja dokumentteja kuten opinnäytetöitä tai kirjoja kirjoittaessa kannattaa itse leipätekstikin jakaa useampaan tiedostoon esimerkiksi luvuittain. Tällöin dokumentin muokkaaminen on helpompaa, kun voi keskittyä yhteen osaan kerrallaan. Liitettävät tekstitiedostot ovat tavallisia <code>.tex</code>-päätteisiä lähdetiedostoja, ja niillä voi olla myös omia alitiedostojaan. Tekstitiedosto liitetään päätiedostoon <code>\input</code>-komennolla.
+
+<p>
+Ohessa on kaaviokuva erään dokumentin tiedostorakenteesta.
+
+<p>
+<img src="tiedostorakenne.svg">
+
+<p>
+Seuraavassa esimerkissä on kuvan päätiedoston <code>dokumentti.tex</code> sisältö. Huomaa, miten yksinkertainen päätiedoston rakenne on. (Esimerkki ei käänny Overleafissa, koska se viittaa alitiedostoihin.)
+
+<div class="esimerkki" id="kokonaisuus_paatiedosto_esim">
+</div>
+
+<p>
+Alla on vielä alitiedostojen sisällöt. Ensin <code>luku1.tex</code>:
+<blockquote><pre><code class="language-latex">\section{Ensimmäinen luku}
+
+Tämä luku on tiedostossa ''luku1.tex''. Omat matematiikkakomennot toimivat: $\pi\in\R$, $\syt(8,12)=4$.
+
+\begin{center}
+\includegraphics{kuva1.png}
+\hspace{1cm}
+\includegraphics{kuva2.png}
+\end{center}
+</code></pre></blockquote>
+Sitten <code>luku2.tex</code>:
+<blockquote><pre><code class="language-latex">\section{Toinen luku}
+
+Tämä luku on tiedostossa ''luku2.tex''. Myös enumitem-pakkaus on ladattu:
+\begin{enumerate}[label=(\roman*)]
+\item ensimmäinen kohta
+\item toinen kohta
+\end{enumerate}
+
+\begin{center}
+\includegraphics{kuva3.png}
+\end{center}
+</code></pre></blockquote>
+
+</section>
+
+<section id="pakkaukset">
+<h2>Pakkaukset eli tyylitiedostot</h2>
+
+<p>
+Pakkaukset ovat Latexin lisäosia. Ne sisältävät johonkin käyttötarkoitukseen liittyviä uusien komentojen ja ympäristöjen määrittelyjä. Käytännössä pakkaus on yleisimmin <code>.sty</code>-tiedostopäätteellä varustettu tiedosto. Tällaista pakkausta nimitetään myös <em>tyylitiedostoksi</em>. (Jotkut kutsuvat pakkauksiksi myös eri dokumenttityyppien määrittelyjä sisältäviä <code>.cls</code>-päätteisiä tiedostoja.)
+
+<p>
+Pakkausten tarkoitus on helpottaa dokumentin lähdekoodin hallintaa. Kun usein käytettävät komennot määritellään erillisessä tiedostossa, niitä ei tarvitse määritellä uudestaan jokaisen dokumentin esittelyosassa. Riittää kun valitsee haluamansa pakkaukset ja kutsuu näitä dokumentin esittelyosassa komennolla <code>\usepackage</code>. Tästä on nähty esimerkkejä jo aiemmissa luvuissa. Pakkauksia kutsuttaessa <code>.sty</code>-tiedostopäätettä ei kirjoiteta näkyviin.
+
+<p>
+Latexin käyttäjälle muodostuu yleensä melko pian lista pakkauksista, joita hän kutsuu kaikkien dokumenttiensa esittelyosassa. Tällaisia pakkauksia ovat esimerkiksi kieliasetukset sekä AMS-matematiikkapakkaukset. Näitä pakkauskutsuja varten kannattaa laatia oma tyylitiedosto. Samassa tyylitiedostossa voi määritellä omia usein tarvitsemiaan komentoja. Dokumentin esittelyosassa tarvitsee tällöin kutsua vain omaa tyylitiedostoa, joka sisältää tavallisimmat pakkauskutsut ja komentojen määrittelyt, sekä mahdollisesti muutamaa lisäpakkausta. Tämä tekee lähdekoodista tiiviimpää ja helppolukuisempaa.
+
+<p>
+Seuraavassa on yllä olevassa esimerkissä kutsutun <code>omatyyli.sty</code>-tiedoston sisältö:
+<blockquote><pre><code class="language-latex">% kieliasetukset suomelle
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+% kuvien lisäämistä varten
+\usepackage{graphicx}
+
+% matematiikkapakkaukset
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+% luetelmien muotoiluun
+\usepackage{enumitem}
+
+% lyhennyskomentoja lukujoukkojen kirjoittamiseen
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+% omia matematiikkaoperaattoreita
+\DeclareMathOperator{\syt}{syt}
+</code></pre></blockquote>
+
+<div class="tyylihuom">
+<p>
+Pakkauksia käytettäessä ja varsinkin omaa tyylitiedostoa laadittaessa kannattaa kirjoittaa pakkausten yhteyteen kommentteina, mitä mikin pakkaus tekee. Tällöin on helpompaa myöhemmin jättää pois ne pakkaukset, joita ei haluakaan käyttää tai jotka eivät toimi oikein.
+</div>
+
+<p>
+Suurin osa normaalikäytössä tarvittavista pakkauksista on saatavilla automaattisesti, kun Latex-järjestelmä on asennettu tietokoneelle. On myös olemassa pakkauksia, jotka eivät sisälly Latexin perusversioon. Näitä voi löytää verkosta ja ladata lisäosina omalle koneelle. Yleensä riittää, kun pakkausta vastaava <code>.sty</code>-tiedosto lisätään samaan kansioon dokumentin lähdekoodin kanssa. Monimutkaisempaan pakkausten asentamiseen ei tässä ohjeessa syvennytä.
+
+<p>
+Pakkauksien käyttöön löytyy ohjeita verkosta. Toisinaan jotkin pakkaukset ovat ristiriidassa keskenään: kahdessa eri pakkauksessa voidaan yrittää määritellä uudelleen samoja komentoja. Tällaisissa tapauksissa pakkaukset eivät toimi toivotulla tavalla ja Latex voi antaa kääntäessä virheilmoituksen. Ristiriitatilanteet on yleensä dokumentoitu kyseisten pakkauksien ohjeisiin, mutta apua löytyy yleensä helposti myös syöttämällä Latexin virheilmoitus johonkin hakukoneeseen.
+
+</section>
+
+<section id="lista_pakkauksista">
+<h2>Yleisimmin käytettyjä pakkauksia</h2>
+
+<p>
+Alla on taulukko eräistä yleisimmin käytettävistä pakkauksista.
+
+<table>
+<tr>
+<th>Pakkaus<th>Käyttötarkoitus
+<tr>
+<td>kielipakkaukset
+<td>kirjoituskieleen liittyvät <a href="03teksti2.html#teksti_kieliasetukset">erikoismerkki- ja tavutusasetukset</a>
+<tr>
+<td><em class="pakkaus">verbatim</em>
+<td>mm. pitkien kommenttien merkitsemiseen käytettävä <a href="02teksti1.html#teksti_kommentit"><code>comment</code>-ympäristö</a>
+<tr>
+<td>ams-pakkaukset
+<td><a href="04matematiikka.html">matematiikan ladonnassa</a> tarvittavia symboleja sekä yhtälö-, lause- ja todistusympäristöjä
+<tr>
+<td><em class="pakkaus">enumitem</em>
+<td><a href="03teksti2.html#teksti_luettelot">luettelojen muokkaaminen</a>
+<tr>
+<td><em class="pakkaus">graphicx</em>
+<td><a href="07kuvatJaTaulukot.html#kuvien_liittaminen">kuvien lisääminen</a> dokumenttiin
+<tr>
+<td><em class="pakkaus">booktabs</em>
+<td>tyylikkäiden <a href="07kuvatJaTaulukot.html#taulukon_muokkaaminen">taulukoiden laatiminen</a>
+<tr>
+<td>fonttipakkaukset
+<td><a href="10ulkoasu.html#fontin_valinta">fontin valinta
+<tr>
+<td><em class="pakkaus">geometry</em>
+<td><a href="10ulkoasu.html#sivun_mitat">sivun ja marginaalien</a> koon asettaminen
+<!-- tr>
+<td><em class="pakkaus">hyperref</em>
+<td>linkkien lisääminen tekstiin (ONKO TÄLLE MITÄÄN OSIOTA? TEKSTIN KIRJOITTAMISEEN? LISÄTÄÄN MYÖHEMMIN?) -->
+<tr>
+<td><em class="pakkaus">fancyhdr</em>
+<td>sivun <a href="10ulkoasu.html#yla_ja_alatunnisteet">ylä- ja alatunnisteiden muotoilu</a>
+<tr>
+<td><em class="pakkaus">titlesec</em>
+<td>lukujen <a href="10ulkoasu.html#otsikkotyylit">otsikoiden muotoilu</a>
+</table>
+
+<p>
+Vastaavia listoja löytyy helposti verkosta hakemalla.
+
+</section>
+
+<section id="omat_komennot">
+<h2>Omat komennot</h2>
+
+<p>
+Usein toistuva vähänkään pidempi tai muuten erityislaatuinen teksti tai muotoilu kannattaa määritellä omaksi komennokseen. Oma komento määritellään kirjoittamalla
+<blockquote><code>
+\newcommand{\nimi}{<em>tulos</em>}
+</code></blockquote>
+tai
+<blockquote><code>
+\newcommand[1]{\nimi}{<em>tulos</em>}
+</code></blockquote>
+<p>
+Ensimmäinen versio luo komennon nimeltä <code>\nimi</code>, jonka kirjoittaminen tuottaa mitä kohdassa <em>tulos</em> on määritelty. Jälkimmäinen versio on samanlainen, mutta nyt komennolla on <em>argumentti</em>, jota voidaan käyttää tulosta määriteltäessä. Argumenttien lukumäärä on ilmoitettu hakasuluissa, ja niitä voi olla myös enemmän kuin yksi. Komentojen määrittelystä on esimerkkejä alla.
+
+<p>
+Omien komentojen käyttämisestä on ainakin seuraavat hyödyt:
+<ol>
+<li>välttyy kirjoittamasta pitkiä komentoja toistuvasti
+<li>lähdeteksti pysyy helpommin luettavana
+<li>jos muotoilua haluaa myöhemmin muuttaa, riittää tehdä muutos yhdessä paikassa
+<li>voi erotella samannäköiset mutta eri tarkoituksissa tehdyt muotoilut.
+</ol>
+<p>
+Nämä edut vielä korostuvat, jos dokumenttia muokkaa useampi kuin yksi henkilö.
+Tarkastellaan aiheesta seuraavaa esimerkkiä.
+
+<div id="kokonaisuus_omat_komennot_esim" class="esimerkki">
+</div>
+
+<p>
+Esimerkissä puhutaan toistuvasti matriisiryhmistä GL(n) ja SL(n). Näiden ryhmien nimet on usein tapana latoa pystykirjasimin. Latexissa tämän voisi tehdä kirjoittamalla esimerkiksi <code>\mathrm{GL}(n)</code>. Tällaiset komennot ovat kuitenkin pitkiä ja vaikealukuisia. Esimerkissä onkin määritelty komennot <code>\GL</code> ja <code>\SL</code> helpottamaan sekä lähdekoodin kirjoittamista että lukemista (yllä mainitut edut 1 ja 2). Näitä komentoja varten kirjoittaja on luonut myös komennon <code>\matr</code>, joka määrittää tyylin, jolla kyseiset nimet ladotaan. Komento <code>\matr</code> käyttää yhtä argumenttia.
+
+<p>
+Oletetaan nyt, että kirjoittaja haluaa jostain syystä vaihtaa matriisiryhmien nimitykset kursiiviin. Tämä käy nyt helposti määrittelemällä uudelleen pelkästään komento <code>\matr</code> (yllä mainittu etu 3). Hän haluaa myös muuttaa ykkösmatriisin merkintätavan, joten hän määrittelee uudelleen myös komennon <code>\I</code>. Vaikka alkuperäisessä tekstissä sekä matriisiryhmien nimet että ykkösmatriisi ladottiin samalla tavalla, niitä vastasivat eri komennot. Näppärä omien komentojen käyttö mahdollistaa sen, että matriisiryhmien nimet pysyvät aina samannäköisinä mutta tuota ulkoasua voi muuttaa ykkösmatriisin ulkoasusta riippumatta (yllä mainittu etu 4). Alla vielä muokattu lähdekoodi.
+
+<div id="kokonaisuus_omat_komennot_muokattu_esim" class="esimerkki">
+</div>
+
+</section>
+
+<section id="monimutkaiset_dokumentit_overleafissa">
+
+<h2>Monimutkaisten dokumenttirakenteiden käyttö Overleafissa</h2>
+
+<p>
+Tämän luvun ensimmäinen esimerkki ei käänny Overleafissa, koska se viittaa alitiedostoihin, joista Overleaf ei tiedä mitään. Overleafissa voi kyllä käsitellä monimutkaisiakin dokumenttirakenteita, mutta tätä varten kaikki tarvittavat tiedostot on ladattava sivustolle. Tiedostojen lataamista varten on sivustolle kirjauduttava. Lataaminen tapahtuu tämän jälkeen dokumentin muokkaussivun ylälaidassa olevan &rdquo;Project&rdquo;-valikon kautta.
+
+</section>
+
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

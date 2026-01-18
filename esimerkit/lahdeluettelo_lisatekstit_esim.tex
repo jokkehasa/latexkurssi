@@ -1,0 +1,22 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+\usepackage[backend=biber,style=numeric]{biblatex}
+
+\usepackage{csquotes}  % jotta lähteiden lainausmerkit tulevat oikein
+
+\addbibresource{viitteet.bib}
+
+\begin{document}
+
+% esimerkin alku
+Matematiikkaa voi olla toisinaan vaikea ymmärtää (ks. esim. \cite[s.~5]{WilesFermat}).
+% esimerkin loppu
+
+\end{document}

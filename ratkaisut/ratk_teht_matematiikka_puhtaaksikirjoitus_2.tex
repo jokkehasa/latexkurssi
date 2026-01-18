@@ -1,0 +1,22 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[finnish]{babel}
+\usepackage{lmodern}
+
+\pagestyle{empty}
+
+\begin{document}
+
+Merkitään $M=2x^3-y$ ja $N=x$. Yhtälö ei ole eksakti, koska
+\[
+\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x} = -1-1 = -2 \not= 0.
+\]
+Merkitään yllä olevaa erotusta $E$ ja asetetaan $h = E/N = -2/x$.
+Koska $h$ riippuu vain muuttujasta $x$, yhtälöllä on integroiva tekijä
+\[
+\mu(x) = \exp\left(\int h(x) dx\right) = \exp\left(\int -\frac{2}{x} dx\right)
+= e^{-2\ln x} = (e^{-\ln x})^{-2} = \frac{1}{x^2}.
+\]
+
+\end{document}

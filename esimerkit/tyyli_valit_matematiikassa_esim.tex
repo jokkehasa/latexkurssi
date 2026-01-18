@@ -1,0 +1,46 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\DeclareMathOperator{\syt}{syt}
+
+\newcommand{\avoin}[1]{\left] {#1} \right[}
+
+\begin{document}
+
+Joitakin matematiikan välistykseen liittyviä yksityiskohtia:
+\begin{itemize}
+
+\item Matematiikkatilassa pilkun jälkeen tulee automaattisesti väli: $3,14$. Desimaaliluvuissa välin saa pois ympäröimällä pilkun aaltosulkeisiin: $3{,}14$.
+
+\item Funktion $f\colon\mathbb{R}\to\mathbb{R}$ määrittelyssä tulisi käyttää kaksoispistettä välimerkkinä, ei relaationa, kuten $f:\mathbb{R}\to\mathbb{R}$.
+
+\item Luvun itseisarvo $|x|$ voidaan ilmaista pystyviivoilla, mutta joukkomerkinnöissä tulisi kirjoittaa $\{x\in\mathbb{R} \mid x^2=2\}$ eikä $\{x\in\mathbb{R} | x^2=2\}$.
+
+\item Tunnetut funktiot kuten $\sin x$ löytyvät omina operaattoreinaan. Älä siis kirjoita $sin x$. Toisinaan joudutaan operaattori määrittelemään itse, kuten $\syt(a,b)$. Voit myös määritellä operaattorin vain väliaikaisena: $\operatorname{pyj}(m,n)$. Joskus harvoin on luotava omia binäärioperaattoreita, kuten $x \mathbin{\lambda} y$ (vertaa: $x \lambda y$).
+
+\item Avoimissa väleissä $x \in \left]a,b\right[$ on erikseen merkittävä hakasulkeiden suunnat. Muuten tulos $x \in ]a,b[$ ei näytä kovin hyvältä. Jos käytät paljon avoimia välejä, kannattaa määritellä niille oma komento: $x \in \avoin{a,b}$.
+\end{itemize}
+
+Tässä yhtäsuuruus on oikein välistetty:
+\begin{align*}
+(x+1)^2 & = (x+1)(x+1) \\
+& = x^2+2x+1,
+\end{align*}
+tässä väärin:
+\begin{align*}
+(x-1)^2 = & (x-1)(x-1) \\
+= & x^2-2x+1.
+\end{align*}
+
+\end{document}
+% esimerkin loppu

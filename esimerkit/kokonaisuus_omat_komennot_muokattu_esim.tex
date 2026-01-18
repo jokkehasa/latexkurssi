@@ -1,0 +1,23 @@
+\documentclass{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}
+
+\pagestyle{empty}
+
+% esimerkin alku
+\newcommand{\matr}[1]{#1}
+\newcommand{\GL}{\matr{GL}}
+\newcommand{\SL}{\matr{SL}}
+\newcommand{\I}{\mathbf{1}}
+% esimerkin loppu
+
+\begin{document}
+Tutut matriisiryhmät ovat esimerkkejä Lien ryhmistä. Esimerkiksi \emph{yleinen lineaarinen ryhmä} $\GL(n)$ koostuu matriiseista, jotka ovat kääntyviä. Jokaiselle $A\in\GL(n)$ pätee siis $\det(A)\neq 0$. Monistona ryhmän $\GL(n)$ dimensio on $n^2$. Tämän voi päätellä siitä, että matriisin määrittää $n^2$ lukua.
+
+Yleisen lineaarisen ryhmän aliryhmä $\SL(n)$ on myös Lien ryhmä. Tätä aliryhmää kutsutaan \emph{erityiseksi lineaariseksi ryhmäksi}, ja se koostuu matriiseista, joiden determinantti on 1. Ryhmän $\SL(n)$ dimensio on $n^2-1$, sillä determinanttiehto määrää yhden matriisin alkioista.
+
+Ykkösmatriisi $\I$ sisältyy tietysti kaikkiin matriisiryhmiin. Esimerkiksi $\I\in\SL(n)$, koska $\det(\I)=1$.
+\end{document}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<article id="matematiikan_ladonta">
+
+<section id="matematiikka_matematiikkatila">
+<h2>Matematiikkatila ja yhtälörivit</h2>
+
+<p>
+Jos on jokin syy ylitse muiden käyttää Latexia, se on Latexin kyky latoa matematiikkaa sisältävää tekstiä.
+
+<div class="esimerkki" id="matematiikka_matematiikkatila_esim">
+</div>
+
+<p>
+Kun teksti ympäröidään dollarimerkein (<code>$</code>), Latex käsittelee sitä erityisessä <em>matematiikkatilassa</em>. Matematiikkatilassa kirjaimet oletetaan muuttujiksi, ja ne ladotaan kursiivilla. Välilyönnit menettävät kokonaan merkityksensä, ja Latex päättää matemaattisten symbolien välistyksistä itse. Lisäksi käytössä on lukuisia erityiskomentoja, jotka mahdollistavat monimutkaisetkin matemaattiset merkinnät.
+
+<div class="tyylihuom">
+<p>
+Kun muuttujia kirjoitetaan tekstin sekaan, ne tulee ympäröidä dollarimerkein, jotta Latex osaa latoa ne matematiikkatilassa. Vältä myös liittämästä muuttujiin sijapäätteitä, sillä ne tekevät tekstistä vaikeasti luettavaa. Älä siis kirjoita &rdquo;<code>x:n arvo</code>&rdquo; vaan &rdquo;<code>muuttujan $x$ arvo</code>&rdquo;.
+</div>
+
+<p>
+Pidemmät tai muuten tärkeät yhtälöt ladotaan omalle <em>yhtälörivilleen</em>. Tämä tapahtuu ympäröimällä yhtälö hakasuljekomennoilla <code>\[</code> ja <code>\]</code>. Hakasuljekomentojen ympäröimä teksti ladotaan matematiikkatilassa, mutta se tulee omaksi rivikseen. Lisäksi erityisen korkeat merkinnät, kuten murtoluvut ja integraalit näkyvät yhtälörivillä korkeampina kuin tekstin seassa.
+
+<div class="esimerkki" id="matematiikka_yhtalorivi_esim">
+</div>
+
+<p>
+Yhtälörivejä ja rivinsisäistä matematiikkatilaa ei voi sekoittaa. Jos Latex huomaa yhtälörivillä esiintyvän dollarimerkkejä, se antaa virheilmoituksen. <a href="#matematiikka_teksti_yhtalorivilla">Alempana kerrotaan</a>, miten yhtälöriville pääsee lisäämään tavallista tekstiä.
+
+<p>
+Latex latoo yhtälörivit automaattisesti omaksi rivikseen, joten ladottavia rivinvaihtoja ei pidä tässäkään yhteydessä yrittää tehdä käsin. Tekstitiedostossa rivinvaihto auttaa kuitenkin erottamaan yhtälörivit muusta tekstistä, joten siellä niitä kannattaa käyttää, kuten yllä olevassa esimerkissä on tehty. Varo kuitenkin tekemästä kahta rivinvaihtoa ennen yhtälöriviä, sillä se aiheuttaa kappaleenvaihdon.
+
+<div class="tyylihuom">
+<p>
+Uuden kappaleen ei pitäisi koskaan alkaa yhtälörivillä, joten juuri yhtälöriviä ennen ei pitäisi olla kappaleenvaihtoa. Ole tarkkana, ettet vaihda kappaletta vahingossa myöskään yhtälörivin jälkeen, ellei se ole nimenomaan tarkoituksesi.
+</div>
+
+<div class="tehtava" id="teht_matematiikka_matematiikkatila"></div>
+</section>
+
+<section id="matematiikka_merkinnat">
+<h2>Matemaattiset merkinnät</h2>
+
+<p>
+Seuraavassa esimerkissä on lueteltu joitakin yleisimpiä komentoja, joilla kirjoitetaan matemaattisia merkintöjä. Ne toimivat vain matematiikkatilassa.
+
+<div class="esimerkki" id="matematiikka_merkinnat_esim">
+
+</div>
+
+<p>
+Summaan, tuloon, integraaliin ja eräisiin muihinkin kokoaviin operaattoreihin liittyy ala- ja ylärajoja. Ne kirjoitetaan ala- tai yläindekseinä. Yhtälörivillä Latex latoo ne symbolin alle tai päälle. Sama koskee myös raja-arvoja.
+
+<div class="esimerkki esimerkki-nowrap" id="matematiikka_rajat_esim">
+</div>
+
+<p>
+Edellisessä esimerkissä esiintyvä <code>\quad</code>-komento lisää matematiikkatilassa pienen välin. Välien lisäämisestä enemmän <a href="#matematiikka_teksti_yhtalorivilla">alempana</a>.
+
+<p>
+Kreikkalaiset kirjaimet saadaan komennoilla, jotka vastaavat kirjainten nimiä. Joillakin kirjaimilla on pari erilaista esitysasua.
+
+<div class="esimerkki" id="matematiikka_kreikka_esim">
+</div>
+
+<p>
+Symbolin päälle voi lisätä mm. viivan, hatun, pisteen tai tilden.
+
+<div class="esimerkki" id="matematiikka_hatut_esim">
+</div>
+
+<p>
+Tavallisimmilla funktioilla ja operaattoreilla on oma komentonsa. Se saa aikaan, että funktion nimi ladotaan pystykirjasimilla. Lisäksi komennon käyttäminen takaa, että välistykset tulevat oikein.
+
+<div class="esimerkki" id="matematiikka_operaattorit_esim">
+</div>
+
+<p>
+Matematiikassa käytetään paljon erilaisia sulkuja. Jotta sulut mukautuisivat niiden sisältämän aineksen kokoon, voidaan ne merkitä komennoilla <code>\left</code> ja <code>\right</code>. Toisinaan nämä eivät kuitenkaan tuota haluttua tulosta, jolloin koon voi myös valita käsin. Alla on muutama esimerkki.
+
+<div class="esimerkki" id="matematiikka_sulut_esim">
+</div>
+
+<p>
+Matemaattiset muuttujat ladotaan yleensä kursiivilla, mutta toisinaan tarvitaan myös muita kirjasintyylejä. Esimerkiksi jossain kirjallisuudessa vektoreita merkitään lihavoiduilla symboleilla ja numeerisia vakioita pystykirjaimilla. Latex osaa latoa myös kaunokirjaimia.
+
+<div class="esimerkki" id="matematiikka_fontit_esim">
+</div>
+
+<p>
+Näissä esimerkeissä on esitelty vain murto-osa Latexin tukemista matemaattisista merkinnöistä. Lisää ohjeita löytyy helposti esimerkiksi verkosta hakemalla.
+
+<div class="tehtava kuvallinen" id="teht_matematiikka_puhtaaksikirjoitus_1"></div>
+<div class="tehtava" id="teht_matematiikka_operaattorit"></div>
+<div class="tehtava" id="teht_matematiikka_sulkujen_koko"></div>
+<div class="tehtava kuvallinen" id="teht_matematiikka_puhtaaksikirjoitus_2"></div>
+</section>
+
+<section id="matematiikka_numeroidut_yhtalot">
+<h2>Numeroidut yhtälöt</h2>
+
+<p>
+Numeroidun yhtälörivin saa aikaan käyttämällä <code>equation</code>-ympäristöä. Tällöin yhtälöön on helpompi viitata muualla tekstissä.
+
+<div class="esimerkki" id="matematiikka_numeroitu_yhtalorivi_esim">
+</div>
+
+<p>
+Jos tekstiin kaivataan vähänkään monipuolisempia yhtälörivejä, kannattaa esittelyosassa ladata pakkaus <em class="pakkaus">amsmath</em>. Esimerkiksi numeroituihin yhtälöihin viittaaminen käy helpoiten komennolla <code>\eqref</code>, joka vaatii kyseisen pakkauksen.
+
+<p>
+Kuten minkä tahansa numeroidun materiaalin, yhtälörivin voi nimetä <code>\label</code>-komennolla, jonka jälkeen siihen voi viitata. Viittaamiseen käytetään jo mainittua komentoa <code>\eqref</code>. Tämä komento ympäröi viitenumeron sulkeilla, kuten matemaattisessa kirjallisuudessa on tapana.
+
+<div class="esimerkki" id="matematiikka_viittaus_yhtaloriviin_esim">
+</div>
+
+<div class="tehtava" id="teht_matematiikka_yhtalon_numerointi"></div>
+</section>
+
+<section id="matematiikka_moniriviset_yhtalot">
+<h2>Moniriviset yhtälöt</h2>
+
+<p>
+Tavalliset Latexin yhtälörivit ovat yksirivisiä. Monirivisiä yhtälörivejä saadaan aikaan <em class="pakkaus">amsmath</em>-pakkauksen sisältämillä ympäristöillä. Näistä ympäristöistä tärkein on <code>align</code>, joka esitellään seuraavaksi. Muut moniriviset yhtälöympäristöt jätetään lukijan itse tutustuttaviksi.
+
+<div class="esimerkki" id="matematiikka_monirivinen_yhtalo_esim">
+</div>
+
+<p>
+Yllä olevasta esimerkistä voidaan tehdä seuraavat huomiot.
+<ul>
+<li>Riviä vaihdetaan kahdella takakenoviivalla (<code>\\</code>).
+<li>Rivien tasaamiseen käytetään et-merkkiä (<code>&amp;</code>). Latex asettelee rivit siten, että kaikilla riveillä et-merkit asettuvat kohdakkain.
+<li>Jokainen rivi saa oman numeron, ja riveihin voidaan viitata normaalisti, kunhan <code>\label</code>-komennon sijoittaa oikeaan kohtaan.
+</ul>
+
+<p>
+Et-merkillä on Latexissa toinenkin käyttö: sitä nimittäin käytetään jakamaan tekstiä pystysuuntaisiin sarakkeisiin. Tämä ilmenee parhaiten taulukoiden yhteydessä (ks. <a href="07kuvatJaTaulukot.html">myöhempi luku</a>), mutta myös <code>align</code>-ympäristössä rivit voidaan jakaa useisiin sarakkeisiin. Tällöin joka toinen et-merkki ilmaisee tasausta ja joka toinen sarakkeen vaihtoa.
+
+<div class="esimerkki" id="matematiikka_sarakkeet_yhtalorivilla_esim">
+</div>
+
+<p>
+Moniriviset yhtälöt voidaan myös latoa ilman numerointia. Tähti (<code>*</code>) ympäristön nimen perässä (<code>align*</code>) tarkoittaa, että yhtälöitä ei numeroida.
+
+<div class="esimerkki" id="matematiikka_numeroimaton_monirivinen_yhtalo_esim">
+</div>
+
+<p>
+Tähdellinen versio on olemassa myös <code>equation</code>-ympäristöstä, ja tämä tuottaa siis numeroimattoman yhtälön. Tulos on itse asiassa täsmälleen sama kuin käyttämällä yllä esiteltyjä hakasulkukomentoja <code>\[</code> ja <code>\]</code> (kunhan <em class="pakkaus">amsmath</em>-pakkaus on ladattu). Jotkut ovatkin sitä mieltä, että koodin selkeyden vuoksi kannattaisi aina käyttää <code>equation*</code>-ympäristöä hakasulkumerkintöjen asemasta, mutta mielipiteet tästä asiasta vaihtelevat. Joka tapauksessa komennot ovat täysin yhtäpitävät <em class="pakkaus">amsmath</em>-pakkauksen ollessa käytössä.
+
+<div class="esimerkki" id="matematiikka_equation_ja_hakasulkeet_esim">
+</div>
+
+<div class="tyylihuom">
+<p>
+Vanhastaan, kun käytettiin pelkkää Texiä Latexin asemasta, oli käytössä hieman eri komennot yhtälörivien aikaansaamiseksi. Nämä on hyvä tunnistaa, mutta niitä ei missään nimessä pidä käyttää, sillä ne saattavat johtaa modernin Latexin ja <class="pakkaus">amsmath</em>-pakkauksen kanssa huononnäköiseen lopputulokseen.
+
+<p>
+Vanhastaan matematiikkarivi avattiin ja suljettiin kahdella peräkkäisellä dollarimerkillä <code>$$</code>&hellip;<code>$$</code>. Nykyään on näiden sijasta siis käytettävä mainittuja hakasulkukomentoja <code>\[</code>&hellip;<code>\]</code> (tai <code>equation*</code>-ympäristöä). Moniriviset yhtälöt saatiin aikaan <code>eqnarray</code>-ympäristöllä, ja sen sijaan on käytettävä <code>align</code>-ympäristöä, joko tähdellä (eli numeroimattomana) tai ilman. Sen sijaan joissakin teksteissä tavattu <code>displaymath</code>-ympäristö vastaa hakasulkukomentoja, ja sitä voi käyttää huoletta.
+
+<p>
+Itse asiassa jotkut suosittelevat myös rivinsisäisen matematiikkatilan aloittamista ja lopettamista yksinkertaisten dollarimerkkien <code>$</code>&hellip;<code>$</code> sijasta modernimmilla kaarisuljekomennoilla <code>\(</code>&hellip;<code>\)</code>. Mielipiteet tästä kuitenkin vaihtelevat, eikä dollarimerkinnän käyttö kuitenkaan missään tapauksessa johda ongelmiin, toisin kuin yllä mainitut vanhentuneet komennot. Usein dollarimerkintä erottuu tekstin joukosta jopa selvemmin kuin kaarisuljekomennot.
+</div>
+
+<div class="tehtava" id="teht_matematiikka_monirivinen"></div>
+</section>
+
+<section id="matematiikka_teksti_yhtalorivilla">
+<h2>Tekstin ja välien lisääminen yhtälöriville</h2>
+
+<p>
+Toisinaan voi tulla tarve lisätä yhtälöriville tekstiä. Matematiikkatilan väliaikaiseen katkaisemiseen ei voi käyttää dollarimerkkejä. Sen sijaan tekstiä voidaan lisätä <code>\text</code>-komennolla. Tämä komento vaatii <em class="pakkaus">amsmath</em>-pakkauksen.
+
+<div class="esimerkki" id="matematiikka_teksti_yhtalorivilla_esim">
+</div>
+
+<p>
+Edellisessä esimerkissä tekstin ja matematiikan väliin täytyi lisätä tyhjää tilaa <code>\quad</code>-komennolla. Matematiikkatilassa Latex ei nimittäin ota välilyöntejä lainkaan huomioon, vaan se määrittelee merkkien välit itse omien sääntöjensä mukaan. Seuraava esimerkki esittelee erikokoisia vaakasuuntaisia välejä aikaansaavia komentoja.
+
+<div class="esimerkki" id="matematiikka_vaakasuuntaiset_valit_esim">
+</div>
+
+<p>
+Monirivisen yhtälörivin voi katkaista lyhyellä tekstikommentilla käyttämällä komentoa <code>\intertext</code>.
+
+<div class="esimerkki" id="matematiikka_intertext_esim">
+</div>
+
+<div class="tyylihuom">
+<p>
+Latex osaa latoa matematiikkatilassa välejä kauniisti, eikä välejä tarvitse yleensä lisätä tai poistaa muuten kuin yhtälöriville lisättävän tekstin yhteydessä. Jos jotain näyttää menevän välistyksessä vikaan, ongelmaan löytyy yleensä selkeä syy ja myös korjauskeino.
+
+<p>
+Esimerkiksi suomenkieliselle aiheuttaa päänvaivaa pieni väli, jonka Latex matematiikkatilassa lisää pilkun jälkeen, sillä desimaalipilkun jälkeen väliä ei pitäisi tulla. Englannin kielessä kuitenkin desimaalierottimena käytetään pistettä, ja pilkku esiintyy matematiikassa vain luetteloissa, joissa pieni väli on paikallaan. Asian saa korjattua yksittäistapauksissa sijoittamalla pilkku aaltosulkeisiin: <code>3{,}14</code>. Jos desimaalipilkkuja esiintyy matematiikkatilassa paljon, kannattaa harkita <em class="pakkaus">icomma</em>-pakkauksen käyttöä.
+</div>
+
+<div class="tehtava" id="teht_matematiikka_teksti_yhtalorivilla"></div>
+</section>
+
+<section id="matematiikka_muita_ominaisuuksia">
+<h2>Muita ominaisuuksia</h2>
+
+<p>
+Yllä on esitelty Latexin matematiikkaominaisuuksista vain perusteet, jotta tämä opas ei paisuisi liian suureksi. Matemaatikoksi opiskelevat huomaavat kuitenkin pian tarvitsevansa matematiikan kirjoittamiseen lisää työkaluja, joita onkin tarjolla pilvin pimein. Seuraavissa esimerkeissä on esitelty lyhyesti tavallisimpia lisäominaisuuksia. Niitä tarvitsevat löytävät helposti lisätietoa muista lähteistä.
+
+<p>
+Pakkaus <em class="pakkaus">amssymb</em> tarjoaa käyttöön ns. <em>taululihavoidut</em> ja fraktuurakirjaimet, monet harvinaisemmat symbolit sekä tyylikkäät kielteiset relaatiot.
+
+<div class="esimerkki" id="matematiikka_amssymb_esim">
+</div>
+
+<p>
+Määritelmät, lauseet, todistukset ja muut erityisympäristöt saadaan kätevimmin aikaan <em class="pakkaus">amsthm</em>-pakkauksen avulla.
+
+<div class="esimerkki" id="matematiikka_amsthm_esim">
+</div>
+
+<p>
+Pakkaus <em class="pakkaus">amsmath</em> sisältää myös ympäristöt <code>aligned</code> ja <code>cases</code>, jotka luovat yhtälörivin sisälle moniriviympäristön.
+
+<div class="esimerkki" id="matematiikka_moniriviset_yhtalorivin_sisalla_esim">
+</div>
+
+<p>
+Myös matriisit ja muut taulukot onnistuvat helposti. Matriisikomennot vaativat <em class="pakkaus">amsmath</em>-pakkauksen.
+
+<div class="esimerkki" id="matematiikka_matriisit_esim">
+</div>
+
+<p>
+Edelleen <em class="pakkaus">amsmath</em>-pakkauksen <code>\DeclareMathOperator</code>-komennolla voi määritellä omia operaattoreitaan. Tällöin Latex osaa valita fontin ja välistyksen oikein.
+<div class="esimerkki" id="matematiikka_oma_operaattori_esim">
+</div>
+
+<div class="tehtava" id="teht_matematiikka_lause"></div>
+<div class="tehtava kuvallinen" id="teht_matematiikka_puhtaaksikirjoitus_3"></div>
+<div class="tehtava" id="teht_matematiikka_oma_operaattori"></div>
+</section>
+
+<section id="matematiikka_tehtavat" class="tehtavat">
+
+<div class="tehtava" id="teht_matematiikka_tiedonhaku_binomikerroin"></div>
+<div class="tehtava" id="teht_matematiikka_tiedonhaku_oma_komento"></div>
+<div class="tehtava kuvallinen tyhjasta" id="teht_matematiikka_mallista"></div>
+
+</section>
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

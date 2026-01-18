@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<!--nav class="navbar">
+<div id="navclosebtn">
+<a href="javascript:void(0)" onclick="closeNavMenu()">×</a>
+</div>
+<ul>
+<li><a href="">Johdanto</a>
+<li><a href="">Tekstin kirjoittaminen</a>
+</ul>
+</nav>
+<div id="navmenubtn">
+<a href="javascript:void(0)" onclick="openNavMenu()">☰</a>
+</div-->
+
+<article id="tekstin_kirjoittaminen_2">
+
+<section id="teksti_otsikot">
+<h2>Otsikot</h2>
+
+<p>
+Lukujen ja kappaleiden otsikointi, kuten muukin muotoilu, tapahtuu vastaavilla komennoilla. Komennot kertovat Latexille, minkä tasoisesta otsikosta on kysymys. Muotoilun Latex hoitaa itse.
+
+<div class="esimerkki" id="teksti_otsikot_esim">
+</div>
+
+<p>
+Latex numeroi otsikot automaattisesti. Numeroimattoman otsikon saa lisäämällä komennon perään tähden (<code>*</code>). Tämä kuitenkin vaikuttaa sisällysluettelon rakentamiseen (ks. sisällysluetteloesimerkki alempana).
+
+<div class="esimerkki" id="teksti_numeroimaton_otsikko_esim">
+</div>
+
+<p>
+Latex osaa laatia sisällysluettelon automaattisesti tekstin numeroitujen otsikoiden perusteella. Sisällysluettelo lisätään tekstiin komennolla <code>\tableofcontents</code>. Sisällysluetteloista kerrotaan lisää <a href="">myöhemmässä luvussa</a>.
+
+<div class="esimerkki" id="teksti_sisallysluettelo_esim">
+</div>
+
+<p>
+Seuraavassa on lueteltu käytettävissä olevat otsikkotasot. Ne riippuvat hieman dokumenttityypistä (dokumenttityypeistä lisää <a href="#teksti_dokumenttityypit">alempana</a>).
+<ul>
+<li><code>part</code>
+<li><code>chapter</code> (vain kirja- ja reporttityyleissä <code>book</code>, <code>report</code>, <code>scrbook</code> jne.)
+<li><code>section</code>
+<li><code>subsection</code>
+<li><code>subsubsection</code>
+<li><code>paragraph</code>
+<li><code>subparagraph</code>
+</ul>
+
+<div class="tyylihuom">
+<p>
+Otsikkotasot auttavat lukijaa jäsentämään tekstiä, mutta niiden liiallinen käyttö voi johtaa sotkuiseen lopputulokseen. Yleensä lyhyissä teksteissä pärjää pelkillä <code>section</code>- ja <code>subsection</code>-otsikoilla.
+</div>
+
+<div class="tehtava" id="teht_teksti_otsikkotasot"></div>
+</section>
+
+<section id="teksti_luettelot">
+<h2>Luettelot</h2>
+
+<p>
+Luettelot toteutetaan Latexia käytettäessä ympäristöinä. Numeroimaton luettelo on nimeltään <code>itemize</code> ja numeroitu <code>enumerate</code>.
+
+<div class="esimerkki" id="teksti_luettelot_esim">
+</div>
+
+<p>
+Latex merkitsee ja numeroi luettelojen kohdat automaattisesti. Yksittäisiä poikkeuksia voi tehdä antamalla haluttu luetelmamerkki hakasulkeissa. Jos haluaa muuttaa kaikki luetelmamerkit tai esimerkiksi vaikuttaa kohteiden välistykseen, kannattaa käyttää pakkausta nimeltä <em class="pakkaus">enumitem</em>.
+
+<div class="esimerkki" id="teksti_luettelon_muokkaus_esim">
+</div>
+
+<div class="tehtava" id="teht_teksti_luettelon_lisaaminen"></div>
+<div class="tehtava" id="teht_teksti_aakkostettu_luettelo"></div>
+</section>
+
+<section id="teksti_viittaukset">
+<h2>Viittaukset</h2>
+
+<p>
+Eräs Latexin vahvuuksia on viittausten automaattinen käsittely. Kaikkiin numeroituihin kohteisiin, kuten otsikoihin, luettelojen kohtiin tai sivuihin, voidaan viitata. Matematiikassa voidaan lisäksi tehdä viittauksia yhtälöriveihin (tästä lisää <a href="04matematiikka.html">matematiikan ladontaa käsittelevässä luvussa</a>).
+
+<div class="esimerkki" id="teksti_viittaukset_esim">
+</div>
+
+<p>
+Viittaaminen tehdään antamalla viittauskohteelle ensin nimi <code>\label</code>-komennolla. Kohteen tulee olla numeroitu, ja nimi on annettava kohteen jälkeen. Sen jälkeen kohteen numeroon viitataan komennolla <code>\ref</code>.
+
+<p>
+Alaviitteet tehdään <code>\footnote</code>-komennolla. Rullaa seuraava esimerkki alas asti.
+
+<div class="esimerkki esimerkki-kokosivu" id="teksti_alaviite_esim">
+</div>
+
+<p>
+Lähdeviitteisiin viittaaminen tapahtuu <code>\cite</code>-komennolla. Lähdeviitteistä kerrotaan <a href="08lahdeluettelo.html">myöhemmässä luvussa</a>.
+
+<div class="tehtava" id="teht_teksti_viittaus_otsikkoon"></div>
+<div class="tehtava" id="teht_teksti_alaviitteen_lisaaminen"></div>
+<div class="tehtava" id="teht_teksti_viittaus_luettelon_kohtaan"></div>
+</section>
+
+<section id="teksti_sivunumerot">
+<h2>Sivunumerot</h2>
+
+<p>
+Latex lisää sivunumerot automaattisesti joka sivulle. Jos sivunumerot halutaan piiloon, käytetään komentoa <code>\pagestyle{empty}</code>. Tämän oppaan esimerkeissä sivunumerot ovat tarpeettomia, joten komento on lisätty jokaisen esimerkin esittelyosaan. Seuraavassa esimerkissä kyseinen komento on piilotettu kommenttimerkillä, joten sivunumero ilmestyy sivun alalaitaan. Rullaa esimerkki alas asti.
+
+<div class="esimerkki esimerkki-kokosivu" id="teksti_sivunumerot_esim">
+</div>
+
+<p>
+Jos sivunumeron haluaa pois vain yhdeltä sivulta, voi tuolla sivulla käyttää komentoa <code>\thispagestyle{empty}</code>. Näille komennoille voi antaa muitakin ohjeistuksia kuin <code>empty</code>, mutta niihin ei perehdytä tässä.
+
+<p>
+Sivunumeroihin voi viitata komennolla <code>\pageref</code>, kunhan viitattavalla sivulla esiintyy <code>\label</code>-komento. Komento voi esiintyä missä tahansa tekstin seassa.
+
+<div class="esimerkki esimerkki-kokosivu" id="teksti_sivuviittaus_esim">
+</div>
+</section>
+
+<section id="teksti_dokumenttityypit">
+<h2>Dokumenttityypin valinta</h2>
+
+<p>
+Kuten on jo käynyt ilmi, Latex-dokumentti aloitetaan aina valitsemalla <em>dokumenttityyppi</em> komennolla <code>\documentclass</code>. Tyypin valinnan yhteydessä voi antaa joitakin lisäasetuksia, kuten esimerkiksi paperikoon tai fonttikoon. Lisäasetukset ovat rajallisia. Esimerkiksi fonttikooksi voi yleensä antaa vain joko <code>10pt</code>, <code>11pt</code> tai <code>12pt</code>.
+
+<div class="esimerkki" id="teksti_dokumenttityyppi_esim">
+</div>
+
+<p>
+Eri tyyppisiä dokumenttityyppejä on lukematon määrä. Seuraavassa on lueteltu tärkeimpiä esimerkkejä. Perustyypit <code>article</code>, <code>report</code> ja <code>book</code> löytyvät varmasti kaikista Latex-asennuksista. Tyypit, jotka alkavat &rsquo;scr-&rsquo; tai &rsquo;ams-&rsquo; saattavat vaatia lisäosien asentamista. Edelliset sopivat paremmin eurooppalaiseen käyttöön kuin perustyypit: mm. oletuspaperikokona on A4 amerikkalaisen <em>letter</em>-koon sijaan. Jälkimmäiset ovat puolestaan American Mathematical Societyn julkaisemia sikäläiseen käyttöön sovellettuja tyyppejä.
+
+<dl>
+<dt><code>article</code>
+<dt><code>scrartcl</code>
+<dt><code>amsart</code>
+<dd>Tieteellisen artikkelin tai muun lyhyen tekstin kirjoittamiseen. Tyyppi <code>article</code> on Latexin perustyyppejä ja löytyy varmasti jokaisesta Latex-asennuksesta.
+<dt><code>report</code>
+<dt><code>scrreprt</code>
+<dd>Pidemmän tekstin, kuten tutkielman kirjoittamiseen.
+<dt><code>book</code>
+<dt><code>scrbook</code>
+<dt><code>amsbook</code>
+<dd>Kokonaisen kirjan kirjoittamiseen.
+<dt><code>beamer</code>
+<dd>Diaesityksen tekemiseen. Poikkeaa paljon muista dokumenttityypeistä ja vaatii hieman perehtymistä.
+</dl>
+
+<div class="tehtava" id="teht_teksti_dokumenttityyppi"></div>
+</section>
+
+<section id="teksti_kieliasetukset">
+<h2>Kieliasetukset</h2>
+
+<p>
+Eri kielillä kirjoitettua tekstiä ladottaessa on otettava huomioon kielissä esiintyvät erityiskirjaimet. Kieli vaikuttaa myös tavutukseen, josta lisää alempana. Kieliasetukset hoidetaan dokumentin esittelyosassa. Alla on esimerkkinä tämän oppaan esimerkeissä esiintyvät kieliasetukset.
+
+<div class="esimkoodi">
+<pre><code class="language-latex">\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[finnish]{babel}</code></pre>
+</div>
+
+<!--div class="esimerkki" id="teksti_kieliasetukset_esim">
+</div-->
+
+<p>
+Erityiskirjainten suhteen on otettava huomioon kolme seikkaa. Ensinnäkin on varmistuttava siitä, että Latex ymmärtää näppäimistöltä syötettävän merkin oikein.
+Näppäimistön merkkien tulkinta hoidetaan <em class="pakkaus">inputenc</em>-pakkauksella, jolle annetaan latauksen yhteydessä lisäasetuksena haluttu merkistökoodaus. Merkistökoodaus riippuu käytettävän tekstieditorin asetuksista tai mahdollisesti käyttöjärjestelmästä. Suomen kieltä kirjoitettaessa hyviä valintoja ovat
+<ul>
+<li><code>latin1</code> käytettäessä ISO-8859-1-merkistökoodausta
+<li><code>utf8</code> käytettäessä UTF-8-merkistökoodausta.
+</ul>
+
+<p>
+Toisaalta on pidettävä huolta siitä, että Latexin tulkitsema merkki tulostuu oikein. Pakkaus <em class="pakkaus">lmodern</em> valitsee käyttöön Latin Modern -fontin, joka sisältää tyylikkäät versiot eurooppalaisista kirjaimista sekä matemaattisista symboleista. Lisäksi on kutsuttava <em class="pakkaus">fontenc</em>-pakkausta, jotta Latex osaa koodata erityismerkit fonttiin oikein. (Muuten esimerkiksi ä-kirjain koodataan a-kirjaimen ja umlaut-aksentin yhdistelmänä, eikä esimerkiksi hakutoiminto pdf-tiedostosta löydä ä:n sisältäviä sanoja. Myöskään tavutus ei tällöin toimi oikein.)
+
+<p>
+<strong>Huom!</strong> Tämän ohjeen varhaisempi versio ei ottanut huomioon <em class="pakkaus">fontenc</em>-pakkausta. Tuo pakkaus puuttuu edelleen ohjeen esimerkeistä ja tehtävistä. Virhe korjataan aikanaan.
+
+<p>
+Toisinaan, esimerkiksi vieraita nimiä kirjoitettaessa, on käytettävä muiden kielten erityiskirjaimia, joita näppäimistöstä ei löydy. Näitä voi aina lisätä käyttämällä erityisesti niitä varten varattuja komentoja.
+
+<div class="esimerkki" id="teksti_erityiskirjaimet_esim">
+</div>
+</section>
+
+<section id="teksti_tavutus">
+<h2>Tavutus</h2>
+
+<p>
+Kuten on jo mainittu, Latex tavuttaa pitkät sanat automaattisesti. Tätä varten sille on kuitenkin kerrottava, millä kielellä dokumentti on kirjoitettu, lataamalla <em class="pakkaus">babel</em>-pakkaus sopivalla lisäasetuksella varustettuna (ks. kieliasetukset yllä).
+
+<p>
+Jos Latex ei osaa tavuttaa jotain sanaa oikein, sille voidaan antaa tavutusohjeita esittelyosassa <code>\hyphenation</code>-komennon avulla.
+
+<div class="esimerkki" id="teksti_tavutus_esim">
+</div>
+
+<p>
+Väliaikaisia tavutusohjeita voi antaa syöttämällä sanaan tavutusvihjeitä komennolla <code>\-</code>. Tämä tulee erityisesti kyseeseen silloin, kun sana sisältää itsessään yhdysmerkin (-), sillä tällaisia sanoja ei voi vihjeistää <code>\hyphenation</code>-komennolla.
+
+<div class="esimerkki" id="teksti_valiaikainen_tavutus_esim">
+</div>
+
+<div class="tyylihuom">
+<p>
+Tavutus kannattaa tarkistaa vasta tekstin puhtaaksikirjoituksen jälkeen ja tavutusvihjeitä antaa vain sellaisissa paikoissa, joissa Latex tavuttaa väärin tai teksti ei rivity kauniisti. Jos tavutusvirheitä esiintyy paljon, tarkista ensin, että kieliasetukset ovat oikein.
+</div>
+
+<div class="tehtava" id="teht_teksti_kielituki"></div>
+<div class="tehtava" id="teht_teksti_uusi_erityiskirjain"></div>
+<div class="tehtava" id="teht_teksti_tavutuksen_korjaaminen"></div>
+</section>
+
+<section id="teksti_tehtavat_2" class="tehtavat">
+
+<div class="tehtava kuvallinen" id="teht_teksti_puhtaaksikirjoitus_2"></div>
+<div class="tehtava" id="teht_teksti_luettelon_jatkaminen"></div>
+<div class="tehtava tyhjasta" id="teht_teksti_oma_dokumentti"></div>
+
+</section>
+</article>
+<script src="prism.js"></script>
+</body>
+</html>

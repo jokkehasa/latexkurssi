@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+<![endif]-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--title>Latex-peruskurssi: Tekstin kirjoittaminen, osa 1</title-->
+<title>Latex-pikakurssi</title>
+
+<link rel="stylesheet" href="prism.css">
+<link rel="stylesheet" href="latexkurssi.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="latexkurssi.js"></script>
+</head>
+
+<body>
+<!--nav class="navbar">
+<div id="navclosebtn">
+<a href="javascript:void(0)" onclick="closeNavMenu()">×</a>
+</div>
+<ul>
+<li><a href="">Johdanto</a>
+<li><a href="">Tekstin kirjoittaminen</a>
+</ul>
+</nav>
+<div id="navmenubtn">
+<a href="javascript:void(0)" onclick="openNavMenu()">☰</a>
+</div-->
+
+<article id="tekstin_kirjoittaminen_1">
+<!--h1>Tekstin kirjoittaminen</h1-->
+
+<!--nav class="eteentaakse">
+<div class="taakse">
+  <a href="">&lt;&lt; Edellinen</a>
+</div>
+<div class="eteen">
+  <a href="">Seuraava &gt;&gt;</a>
+</div>
+</nav-->
+
+<section id="teksti_valistykset">
+<h2>Teksti ja välistykset</h2>
+
+<p>
+Tavallista leipätekstiä kirjoitetaan Latexia käytettäessä lähes samoin kuin millä tahansa tekstinkäsittelyohjelmalla.
+Suurin ero on siinä, miten Latex käsittelee tyhjää tilaa kuten välilyöntejä ja rivinvaihtoja (engl. <em class="engterm">whitespace</em>).
+
+<div class="esimerkki esimerkki-nowrap" id="teksti_valistykset_esim">
+</div>
+
+<p>
+Esimerkistä huomataan seuraavat seikat:
+<ul>
+<li>Latex ei välitä välilyöntien määrästä vaan latoo sanojen väliin aina yhden välilyönnin.
+<li>Yksittäinen rivinvaihto ei saa aikaan rivinvaihtoa ladotussa tekstissä, vaan ainoastaan välilyönnin.
+<li>Kaksi peräkkäistä rivinvaihtoa tuottaa kappaleen vaihdon.
+</ul>
+
+<p>
+Latex vaihtaa riviä ja sivua automaattisesti sopivaksi katsomassaan paikassa. Tämä tapahtuu yleensä sanojen välissä, mutta Latex myös tavuttaa sanoja automaattisesti valittujen kieliasetusten mukaan. (Kieliasetuksista ja tavutuksesta lisää <a href="03teksti2.html">seuraavassa luvussa</a>.)
+
+<p>
+Jos et halua Latexin tekevän rivinvaihtoa tiettyjen sanojen välissä, käytä tildemerkkiä (<code>~</code>) välilyönnin sijaan. Tämä aikaansaa ladottaessa ns. <em>yhdistävän välilyönnin</em> (<em class="engterm">non-breaking space</em>), joka ei katkea rivin lopussa.
+
+<div class="esimerkki" id="teksti_yhdistava_valilyonti_esim">
+</div>
+
+<div class="tyylihuom">
+<p>
+Älä yritä vaihtaa riviä käsin vaan anna Latexin huolehtia rivinvaihdoista. Vain kappaleenvaihdot tehdään käsin.
+</div>
+
+<!--div class="enghuom"> TÄMÄ TYYLISEIKKOIHIN
+<p>
+Englannin kieliasetuksilla (oletusasetukset) Latex jättää hieman pidemmän sanavälin virkkeiden jälkeen. Tällöin voi olla tarpeellista käyttää yhdistävää välilyöntiä myös pisteeseen päättyvien lyhenteiden jälkeen, jotta väli ei näytä liian suurelta. Kirjoitettaisiin siis: &rdquo;<code>The length is c.~20~cm.</code>&rdquo; Toinen mahdollisuus on käyttää <em>välilyöntikomentoa</em> takakeno + välilyönti (<code>\ </code>), joka sallii rivinvaihdon, mutta ei välin pidentämistä: &rdquo;<code>The length is c.\ 20~cm.</code>&rdquo;
+</div-->
+
+<div class="tehtava" id="teht_teksti_kappalejaot"></div>
+</section>
+
+<section id="teksti_tehosteet">
+<h2>Tekstin tehosteet</h2>
+
+<p>
+Tekstin tehostaminen hoituu sille varatuilla komennoilla.
+
+<ul>
+<li><code>\emph{&hellip;}</code> korostaa tekstin (yleensä kursivoimalla)
+<li><code>\textbf{&hellip;}</code> lihavoi tekstin
+<li><code>\underline{&hellip;}</code> alleviivaa tekstin
+<!--li><code>\textit{&hellip;}</code> kursivoi tekstin-->
+</ul>
+
+<div class="esimerkki" id="teksti_tehosteet_esim">
+</div>
+
+<p>
+Kun halutaan korostaa tekstiä kursivoimalla, käytetään yleensä komentoa <code>\emph</code>. Esimerkistä nähdään, että kyseinen komento ei kuitenkaan aina kursivoi tekstiä, vaan Latex päättää itse, mikä on sopiva tapa korostaa tekstiä kussakin tilanteessa. Tämä on Latexia käytettäessä tyypillistä: kirjoittaja ei päätä suoraan tekstin ulkoasusta, vaan kuvailee Latexille tekstin loogisen rakenteen ja antaa Latexin päättää sopivasta ulkoasusta. (Jos kuitenkin halutaan nimenomaan kursivoida teksti, voidaan käyttää komentoa <code>\textit</code>.)
+
+<div class="tehtava" id="teht_teksti_tehosteet"></div>
+</section>
+
+<section id="teksti_erikoismerkit">
+<h2>Erikoismerkit</h2>
+
+<p>
+Latex osaa latoa tekstin sekaan joukoittain erikoismerkkejä sopivilla komennoilla. Tässä esitellään niistä vain tärkeimmät. Osa erikoismerkeistä korvaa näppäimistöstä saatavia merkkejä ja osa täydentää niitä.
+
+<div class="esimerkki" id="teksti_erikoismerkit_esim">
+</div>
+
+<p>
+Muutamia huomioita edellisestä esimerkistä:
+<ul>
+<li><em>Lainausmerkit</em> saadaan aikaan näppäimistön heittomerkkinäppäimellä, joka on yleensä ä-kirjaimen oikealla puolella. Tavallista lainausmerkkiä (&rdquo;) varten kirjoitetaan kaksi heittomerkkiä peräkkäin.
+<li><em>Ajatusviiva</em> (&ndash;) (toisinaan myös <em>väliviivaksi</em> kutsuttu) on hieman pidempi viiva kuin yhdysmerkki (-). Tätäkin pidempi ns. <em>pitkä ajatusviiva</em> (&mdash;) on olemassa, ja se saadaan kirjoittamalla kolme yhdysmerkkiä. Useamman kuin kahden eripituisen viivan käyttöä suomenkielisessä tekstissä ei kuitenkaan suositella.
+<li><em>Prosenttimerkki</em> on kirjoitettava erityiskomennolla, koska Latexissa prosenttimerkkiä käytetään kommenttien merkitsemiseen (lisää kommenteista <a href="#teksti_kommentit">alempana</a>).
+<li>Samaten <em>dollarimerkkiä</em> käytetään Latexissa matemaattisten merkintöjen kirjoittamiseen (ks. <a href="04matematiikka.html">myöhempi luku</a>).
+</ul>
+
+<div class="tyylihuom">
+<!--table class="tyylihuom" cellpadding="10"-->
+<!--tr>
+<th-->
+<!--strong>Huom!</strong-->
+<!--img src="WarningIcon.png" alt="Huom!" width="25" longdesc="https://www.iconfinder.com/hopstarter"-->
+<!--img src="QuillIcon.png" alt="Huom!" width="55" longdesc="https://icons8.com/web-app/2563/quill-with-ink">
+<td-->
+<p>
+Aina kun tarvitset edellä esiteltyjä erikoismerkkejä, käytä niitä vastaavia komentoja äläkä korvaa niitä näppäimistöstä saatavilla merkeillä. Näppäimistöstä saatavat vastineet eivät ole typografisesti niin korkealaatuisia kuin Latexin käyttämät merkit. Varo erityisesti kirjoittamasta lainausmerkkejä (&rdquo;) näppäimistön lainausmerkillä tai ellipsiä (&hellip;) kolmella pisteellä.
+</ul>
+<!--/table-->
+</div>
+
+<div class="enghuom">
+<p>
+Englannin kielessä lainaukset aloitetaan käänteisillä lainausmerkeillä, jotka näyttävät tältä: &lsquo; tai &ldquo;. Latexilla ne saadaan aikaan kirjoittamalla yksi tai kaksi graaviaksenttimerkkiä (<code>`</code> tai <code>``</code>). Kirjoitettaisiin siis: <code>``This is a quotation.''</code>
+Graaviaksenttinäppäin sijaitsee yleensä backspace-näppäimen vasemmalla puolella, ja aksentti saadaan aikaan pitämällä shift-näppäintä pohjassa aksenttinäppäintä painettaessa ja painamalla näppäimen jälkeen välilyöntiä.
+</div>
+
+<div class="tehtava" id="teht_teksti_erikoismerkit"></div>
+</section>
+
+<section id="teksti_kommentit">
+<h2>Kommentit</h2>
+
+<p>
+Kommentit ovat tekstinosia, jotka Latex jättää kokonaan käsittelemättä. Niitä voi lisätä tekstin lomaan muistuttamaan itseä tai kirjoittajatovereita jostain tekstiin liittyvästä seikasta. Kommentointi tehdään prosenttimerkillä (<code>%</code>). Latex jättää käsittelemättä kaiken sen tekstin, mikä jää rivillä prosenttimerkin oikealle puolelle.
+
+<div class="esimerkki esimerkki-nowrap" id="teksti_kommentit_esim">
+</div>
+
+<p>
+Kommentteja käytetään myös, kun halutaan muokata tekstiä mutta ei haluta kokonaan hävittää vanhaa versiota.
+Jos haluaa kommentoida useamman rivin yhtä aikaa, voi käyttää <code>comment</code>-ympäristöä. Tätä varten on ladattava pakkaus nimeltä <em class="pakkaus">verbatim</em>. (Pakkauksista puhutaan lisää <a href="05kokonaisuus.html">myöhemmässä luvussa</a>.)
+
+<div class="esimerkki" id="teksti_pidempi_kommentti_esim">
+</div>
+
+<div class="tehtava" id="teht_teksti_kommentit"></div>
+</section>
+
+<section id="teksti_tehtavat_1" class="tehtavat">
+<!--h2>Tehtäviä</h2-->
+
+<div class="tehtava" id="teht_teksti_puhtaaksikirjoitus"></div>
+<div class="tehtava" id="teht_teksti_tiedonhaku_erikoismerkit"></div>
+</section>
+</article>
+<script src="prism.js"></script>
+</body>
+</html>
